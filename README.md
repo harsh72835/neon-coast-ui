@@ -1,6 +1,6 @@
 # Neon Coast UI
 
-A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 72 web components + 19 game-HUD pieces.
+A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 72 web components + 19 game-HUD pieces, plus 7 blocks (whole pages).
 
 An original fan theme. Not affiliated with any game studio.
 
@@ -35,8 +35,9 @@ npx shadcn@latest add https://<your-site>/r/button.json   # in any shadcn projec
 | --- | --- |
 | `components/ui/*` | The 91 components (the source users install) |
 | `examples/*-demo.tsx` | Live demo on each component page; also shown as its code |
-| `lib/registry-data.json` | Component list: names, groups, deps, usage, props |
-| `scripts/build-registry.mjs` | Builds `public/r/*.json` (one item per component, `neon-coast` theme, `all`) |
+| `lib/registry-data.json` | Component and block list: names, groups, deps, usage, props |
+| `components/blocks/*` + `blocks/<slug>/page.tsx` | Blocks: a component and the route page that renders it. Previewed full-screen at `/view/<slug>`, listed at `/blocks` |
+| `scripts/build-registry.mjs` | Builds `public/r/*.json` (one item per component and block, `neon-coast` theme, `all`) |
 | `app/` | Docs site: home, `/docs`, `/docs/installation`, `/docs/theming`, `/docs/components/[slug]` |
 | `app/globals.css` | The theme. The `neon-coast` registry item is generated from it |
 
@@ -46,3 +47,9 @@ npx shadcn@latest add https://<your-site>/r/button.json   # in any shadcn projec
 2. Add a demo at `examples/<slug>-demo.tsx` and register it in `examples/index.tsx`.
 3. Add an entry to `lib/registry-data.json`.
 4. `npm run dev` — the page and registry item appear.
+
+## Add a block
+
+1. Put the component in `components/blocks/<slug>.tsx` and a page that renders it in `blocks/<slug>/page.tsx`.
+2. Register the page in `blocks/index.tsx`.
+3. Add an entry to `blocks` in `lib/registry-data.json` (`route` is where the page lands in the user's app, e.g. `app/dashboard/page.tsx`). Its ui dependencies are read from the imports.

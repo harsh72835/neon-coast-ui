@@ -2,6 +2,7 @@
 // Run by `npm run dev` / `npm run build`. Source of truth:
 //   - lib/registry-data.json  (which components exist, their deps)
 //   - components/ui/*.tsx     (inlined as file content)
+//   - blocks/<slug>/page.tsx + components/blocks/<slug>.tsx (the "blocks": whole pages)
 //   - app/globals.css         (theme colors, utilities -> the "neon-coast" theme item)
 import fs from "node:fs"
 import path from "node:path"
@@ -93,6 +94,29 @@ const items = data.components.map((c) => ({
   })),
 }))
 
+// ---------- block items (whole pages). Their ui dependencies are read from the imports.
+const uiDeps = (files) =>
+  [...new Set(files.flatMap((f) => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map((m) => m[1])))].sort()
+const blockItems = (data.blocks ?? []).map((b) => ({
+  $schema: "https://ui.shadcn.com/schema/registry-item.json",
+  name: b.slug,
+  type: "registry:block",
+  title: b.name,
+  description: b.description,
+  categories: [b.category.toLowerCase()],
+  dependencies: b.dependencies,
+  registryDependencies: ["utils", itemUrl("neon-coast"), ...uiDeps(b.files).map(itemUrl)],
+  files: b.files.map((f) => {
+    const page = f.endsWith("/page.tsx")
+    return {
+      path: f,
+      type: page ? "registry:page" : "registry:component",
+      target: page ? b.route : f,
+      content: fs.readFileSync(path.join(ROOT, f), "utf8"),
+    }
+  }),
+}))
+
 const allItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "all",
@@ -106,7 +130,7 @@ const allItem = {
 // ---------- write
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(OUT, { recursive: true })
-for (const it of [themeItem, ...items, allItem]) {
+for (const it of [themeItem, ...items, ...blockItems, allItem]) {
   fs.writeFileSync(path.join(OUT, `${it.name}.json`), JSON.stringify(it, null, 2))
 }
 fs.writeFileSync(
@@ -116,7 +140,7 @@ fs.writeFileSync(
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: "neon-coast",
       homepage: URL_BASE,
-      items: [themeItem, ...items, allItem].map(({ $schema, files, cssVars, css, ...rest }) => ({
+      items: [themeItem, ...items, ...blockItems, allItem].map(({ $schema, files, cssVars, css, ...rest }) => ({
         ...rest,
         ...(files ? { files: files.map(({ content, ...f }) => f) } : {}),
       })),
@@ -125,4 +149,4 @@ fs.writeFileSync(
     2
   )
 )
-console.log(`registry: ${items.length + 2} items -> public/r (base ${URL_BASE})`)
+console.log(`registry: ${items.length + blockItems.length + 2} items -> public/r (base ${URL_BASE})`)

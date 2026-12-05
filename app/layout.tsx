@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 import { SiteFooter } from "@/components/site/site-footer"
+import { SiteChrome } from "@/components/site/site-chrome"
 import { SiteHeader } from "@/components/site/site-header"
 import { Toaster } from "@/components/ui/sonner"
 import { siteConfig, siteUrl } from "@/lib/site"
@@ -23,7 +24,8 @@ export const viewport: Viewport = {
 }
 
 // Night is the default; a saved "day" choice is applied before first paint to avoid a flash.
-const themeScript = `try{if(localStorage.getItem("neon-coast-theme")==="day")document.documentElement.classList.remove("dark")}catch(e){}`
+// The storage listener keeps the block preview iframes on /blocks in step with the toggle on the parent page.
+const themeScript = `try{if(localStorage.getItem("neon-coast-theme")==="day")document.documentElement.classList.remove("dark");addEventListener("storage",function(e){if(e.key==="neon-coast-theme")document.documentElement.classList.toggle("dark",e.newValue!=="day")})}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,9 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
           Skip to content
         </a>
-        <SiteHeader />
-        <div id="main" className="flex flex-1 flex-col">{children}</div>
-        <SiteFooter />
+        <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
+          {children}
+        </SiteChrome>
         <Toaster />
       </body>
     </html>

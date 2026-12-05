@@ -4,22 +4,26 @@ import { ThemeToggle } from "@/components/docs/theme-toggle"
 import { MobileNav } from "@/components/site/mobile-nav"
 import { Logo } from "@/components/site/logo"
 import { Search, type SearchSection } from "@/components/site/search"
-import { components, docsNav } from "@/lib/docs"
+import { blocks, components, docsNav } from "@/lib/docs"
 import { siteConfig } from "@/lib/site"
 
 const links = [
   { href: "/docs", label: "Docs" },
   { href: "/docs/components/button", label: "Components" },
+  { href: "/blocks", label: "Blocks" },
   { href: "/docs/theming", label: "Theming" },
   { href: "/themes", label: "Themes" },
 ]
 
 // Only titles, links and one-line descriptions go to the browser, not the whole registry.
 const descriptions = new Map(components.map((c) => [`/docs/components/${c.slug}`, c.description]))
-const searchSections: SearchSection[] = docsNav.map((s) => ({
-  title: s.title,
-  items: s.items.map((i) => ({ title: i.title, href: i.href, isNew: i.isNew, description: descriptions.get(i.href) })),
-}))
+const searchSections: SearchSection[] = [
+  ...docsNav.map((s) => ({
+    title: s.title,
+    items: s.items.map((i) => ({ title: i.title, href: i.href, isNew: i.isNew, description: descriptions.get(i.href) })),
+  })),
+  { title: "Blocks", items: blocks.map((b) => ({ title: b.name, href: `/blocks#${b.slug}`, isNew: b.isNew, description: b.description })) },
+]
 
 export function SiteHeader() {
   return (

@@ -17,6 +17,26 @@ export type ComponentDoc = {
 export const componentGroups: string[] = data.groups
 export const components: ComponentDoc[] = data.components as ComponentDoc[]
 
+/** A block: a whole page (route + one component file) installed with one command. */
+export type BlockDoc = {
+  slug: string
+  name: string
+  category: string
+  description: string
+  /** Where the page lands in the user's project, e.g. app/dashboard/page.tsx */
+  route: string
+  files: string[]
+  dependencies: string[]
+  isNew?: boolean
+}
+
+export const blockCategories: string[] = data.blockCategories
+export const blocks: BlockDoc[] = data.blocks as BlockDoc[]
+
+export function getBlock(slug: string) {
+  return blocks.find((b) => b.slug === slug)
+}
+
 export function getComponent(slug: string) {
   return components.find((c) => c.slug === slug)
 }
@@ -31,7 +51,8 @@ export const docsNav: NavSection[] = [
       { title: "Introduction", href: "/docs" },
       { title: "Installation", href: "/docs/installation" },
       { title: "Theming", href: "/docs/theming" },
-      { title: "Theme customiser", href: "/themes", isNew: true },
+      { title: "Theme customiser", href: "/themes" },
+      { title: "Blocks", href: "/blocks", isNew: true },
     ],
   },
   ...componentGroups.map((g) => ({

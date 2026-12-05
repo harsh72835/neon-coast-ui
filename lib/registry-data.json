@@ -2980,5 +2980,106 @@
       ],
       "isNew": true
     }
+  ],
+  "blockCategories": [
+    "Application",
+    "Authentication",
+    "Marketing",
+    "Game"
+  ],
+  "blocks": [
+    {
+      "slug": "dashboard-01",
+      "name": "Crew dashboard",
+      "category": "Application",
+      "description": "A collapsible sidebar app shell with KPI tiles, an earnings chart and a recent-jobs table.",
+      "route": "app/dashboard/page.tsx",
+      "files": [
+        "blocks/dashboard-01/page.tsx",
+        "components/blocks/dashboard-01.tsx"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "settings-01",
+      "name": "Settings",
+      "category": "Application",
+      "description": "Account settings with a section nav: profile, notifications, appearance and a danger zone.",
+      "route": "app/settings/page.tsx",
+      "files": [
+        "blocks/settings-01/page.tsx",
+        "components/blocks/settings-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    },
+    {
+      "slug": "login-01",
+      "name": "Login",
+      "category": "Authentication",
+      "description": "A split-screen sign-in: form on one side, a dusk skyline panel on the other.",
+      "route": "app/login/page.tsx",
+      "files": [
+        "blocks/login-01/page.tsx",
+        "components/blocks/login-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    },
+    {
+      "slug": "signup-01",
+      "name": "Sign up",
+      "category": "Authentication",
+      "description": "A centred sign-up card with a password-strength meter and terms checkbox.",
+      "route": "app/signup/page.tsx",
+      "files": [
+        "blocks/signup-01/page.tsx",
+        "components/blocks/signup-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    },
+    {
+      "slug": "landing-01",
+      "name": "Landing page",
+      "category": "Marketing",
+      "description": "Hero banner, logo marquee, feature grid, stats, testimonials and a closing call to action.",
+      "route": "app/landing/page.tsx",
+      "files": [
+        "blocks/landing-01/page.tsx",
+        "components/blocks/landing-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    },
+    {
+      "slug": "pricing-01",
+      "name": "Pricing page",
+      "category": "Marketing",
+      "description": "Three plans with a monthly/yearly switch, a comparison table and an FAQ.",
+      "route": "app/pricing/page.tsx",
+      "files": [
+        "blocks/pricing-01/page.tsx",
+        "components/blocks/pricing-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    },
+    {
+      "slug": "game-menu-01",
+      "name": "Game main menu",
+      "category": "Game",
+      "description": "A full-screen title menu: keyboard-driven option list, save-slot panel, news crawl and button hints.",
+      "route": "app/menu/page.tsx",
+      "files": [
+        "blocks/game-menu-01/page.tsx",
+        "components/blocks/game-menu-01.tsx"
+      ],
+      "dependencies": [],
+      "isNew": true
+    }
   ]
 }
