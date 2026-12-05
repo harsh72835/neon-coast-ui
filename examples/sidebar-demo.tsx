@@ -9,9 +9,9 @@ const nav = [
 
 export default function SidebarDemo() {
   return (
-    <div className="h-96 w-full overflow-hidden rounded-lg border-2 border-input">
+    <div className="relative h-96 w-full overflow-hidden rounded-lg border-2 border-input [transform:translateZ(0)]">
       <SidebarProvider className="min-h-0 h-full">
-        <Sidebar collapsible="icon" className="absolute">
+        <Sidebar collapsible="icon">
           <SidebarHeader><span className="font-display text-xl text-sunset">Neon Coast</span></SidebarHeader>
           <SidebarContent>
             <SidebarGroup>

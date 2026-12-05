@@ -4,6 +4,7 @@
     "Layout & data",
     "Navigation",
     "Overlays & feedback",
+    "Marketing",
     "Game HUD"
   ],
   "components": [
@@ -1672,8 +1673,7 @@
           "default": "true",
           "description": "SidebarProvider: open on first load."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "field",
@@ -1704,8 +1704,7 @@
           "default": "—",
           "description": "FieldError: messages from your validator."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "chart",
@@ -1727,8 +1726,7 @@
           "default": "—",
           "description": "ChartContainer: label and color per series; exposes --color-<key>."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "carousel",
@@ -1758,8 +1756,7 @@
           "default": "\"horizontal\"",
           "description": "Carousel: scroll direction."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "resizable",
@@ -1787,8 +1784,7 @@
           "default": "false",
           "description": "ResizableHandle: show a grip."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "button-group",
@@ -1813,8 +1809,7 @@
           "default": "\"horizontal\"",
           "description": "ButtonGroup: layout direction."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "input-group",
@@ -1840,8 +1835,7 @@
           "default": "\"inline-start\"",
           "description": "InputGroupAddon: where the addon sits."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "item",
@@ -1878,8 +1872,7 @@
           "default": "false",
           "description": "Item: render as your link."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "typography",
@@ -1892,7 +1885,562 @@
       "dependencies": [],
       "registryDependencies": [],
       "usage": "import { Blockquote, H1, Lead, NeonScript, P } from \"@/components/ui/typography\"\n\n<H1>Welcome to the coast</H1>\n<Lead>Components for apps that glow.</Lead>\n<P>Body copy in Inter.</P>\n<NeonScript>Vice nights</NeonScript>",
-      "props": [],
+      "props": []
+    },
+    {
+      "slug": "pricing-card",
+      "name": "Pricing Card",
+      "group": "Marketing",
+      "description": "Plan cards for pricing pages. Featured plans get the sunset border and a tilted ribbon.",
+      "files": [
+        "components/ui/pricing-card.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { PricingCard, PricingCardFeature, PricingCardFeatures, PricingCardFooter, PricingCardHeader, PricingCardPrice, PricingCardTitle } from \"@/components/ui/pricing-card\"\n\n<PricingCard variant=\"featured\" ribbon=\"Most popular\">\n  <PricingCardHeader><PricingCardTitle>Crew</PricingCardTitle></PricingCardHeader>\n  <PricingCardPrice amount=\"19\" period=\"mo\" />\n  <PricingCardFeatures>\n    <PricingCardFeature>Unlimited projects</PricingCardFeature>\n    <PricingCardFeature included={false}>SSO</PricingCardFeature>\n  </PricingCardFeatures>\n  <PricingCardFooter><Button variant=\"sunset\">Choose Crew</Button></PricingCardFooter>\n</PricingCard>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"featured\" | \"neon\"",
+          "default": "\"default\"",
+          "description": "PricingCard: border style. Use featured for one plan."
+        },
+        {
+          "name": "ribbon",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "PricingCard: tilted label on the top edge."
+        },
+        {
+          "name": "amount / currency / period",
+          "type": "ReactNode / string / string",
+          "default": "— / \"$\" / —",
+          "description": "PricingCardPrice."
+        },
+        {
+          "name": "included",
+          "type": "boolean",
+          "default": "true",
+          "description": "PricingCardFeature: false shows a cross and strikes the text."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "stat-card",
+      "name": "Stat Card",
+      "group": "Layout & data",
+      "description": "KPI tile with a big mono number, change vs. last period and a sparkline.",
+      "files": [
+        "components/ui/stat-card.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { StatCard } from \"@/components/ui/stat-card\"\n\n<StatCard label=\"Revenue\" value=\"$48,210\" delta={12.4} trend={[12, 18, 15, 22, 28, 31]} />",
+      "props": [
+        {
+          "name": "label / value",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "What is measured and its current value."
+        },
+        {
+          "name": "delta",
+          "type": "number",
+          "default": "—",
+          "description": "Percent change; green when good, red when bad."
+        },
+        {
+          "name": "invertDelta",
+          "type": "boolean",
+          "default": "false",
+          "description": "Treat a drop as good (costs, errors)."
+        },
+        {
+          "name": "trend",
+          "type": "number[]",
+          "default": "—",
+          "description": "Sparkline values, oldest first."
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"accent\" | \"health\" | \"armor\"",
+          "default": "\"primary\"",
+          "description": "Sparkline color."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "feature-card",
+      "name": "Feature Card",
+      "group": "Marketing",
+      "description": "Landing-page feature tiles with a tilted sunset icon that straightens on hover.",
+      "files": [
+        "components/ui/feature-card.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { FeatureCard, FeatureCardDescription, FeatureCardIcon, FeatureCardTitle, FeatureGrid } from \"@/components/ui/feature-card\"\n\n<FeatureGrid>\n  <FeatureCard>\n    <FeatureCardIcon><BoltIcon /></FeatureCardIcon>\n    <FeatureCardTitle>One command</FeatureCardTitle>\n    <FeatureCardDescription>Install with the shadcn CLI.</FeatureCardDescription>\n  </FeatureCard>\n</FeatureGrid>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"ghost\" | \"neon\"",
+          "default": "\"default\"",
+          "description": "FeatureCard: surface."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render as your link; adds the hover lift."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "default": "asChild",
+          "description": "Hover lift and pink glow."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "testimonial",
+      "name": "Testimonial",
+      "group": "Marketing",
+      "description": "Customer quote with a glowing quote mark, star rating and author.",
+      "files": [
+        "components/ui/testimonial.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Testimonial, TestimonialAuthor, TestimonialQuote, TestimonialRating } from \"@/components/ui/testimonial\"\n\n<Testimonial>\n  <TestimonialRating value={5} />\n  <TestimonialQuote>Reskinned our dashboard in an afternoon.</TestimonialQuote>\n  <TestimonialAuthor name=\"Maya Rivera\" role=\"Design lead\" />\n</Testimonial>",
+      "props": [
+        {
+          "name": "value / max",
+          "type": "number",
+          "default": "— / 5",
+          "description": "TestimonialRating: stars lit."
+        },
+        {
+          "name": "name / role / avatarSrc",
+          "type": "string / ReactNode / string",
+          "default": "—",
+          "description": "TestimonialAuthor; initials are used when there is no image."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "group": "Layout & data",
+      "description": "Events on a line with diamond markers: changelogs, order tracking, mission logs.",
+      "files": [
+        "components/ui/timeline.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Timeline, TimelineDescription, TimelineItem, TimelineTime, TimelineTitle } from \"@/components/ui/timeline\"\n\n<Timeline>\n  <TimelineItem status=\"current\">\n    <TimelineTime dateTime=\"2026-12-05\">Today</TimelineTime>\n    <TimelineTitle>Docs site live</TimelineTitle>\n    <TimelineDescription>Install anything with one command.</TimelineDescription>\n  </TimelineItem>\n</Timeline>",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"done\" | \"current\" | \"upcoming\"",
+          "default": "\"done\"",
+          "description": "TimelineItem: teal, glowing pink or hollow marker."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "stepper",
+      "name": "Stepper",
+      "group": "Navigation",
+      "description": "Progress through a multi-step flow, horizontal or vertical. Finished steps can be clickable.",
+      "files": [
+        "components/ui/stepper.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Stepper } from \"@/components/ui/stepper\"\n\n<Stepper\n  steps={[{ title: \"Account\" }, { title: \"Crew\" }, { title: \"Launch\" }]}\n  current={1}\n  onStepClick={setStep}\n/>",
+      "props": [
+        {
+          "name": "steps",
+          "type": "{ title; description? }[]",
+          "default": "—",
+          "description": "The steps in order."
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "default": "—",
+          "description": "Active step index; steps before it show as done."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "Layout."
+        },
+        {
+          "name": "onStepClick",
+          "type": "(index) => void",
+          "default": "—",
+          "description": "Makes finished steps clickable."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "countdown",
+      "name": "Countdown",
+      "group": "Marketing",
+      "description": "Ticking keycap timer for launches, sales and timed missions. Safe to server-render.",
+      "files": [
+        "components/ui/countdown.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Countdown } from \"@/components/ui/countdown\"\n\n<Countdown to=\"2026-12-31T23:59:59\" onComplete={() => setLive(true)} />",
+      "props": [
+        {
+          "name": "to",
+          "type": "Date | string | number",
+          "default": "—",
+          "description": "When it ends."
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "default": "—",
+          "description": "Called once at zero."
+        },
+        {
+          "name": "showDays",
+          "type": "boolean",
+          "default": "true",
+          "description": "Hide the days unit for short timers."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "description": "Tile size."
+        },
+        {
+          "name": "labels",
+          "type": "{ days; hours; minutes; seconds }",
+          "default": "Days/Hrs/Min/Sec",
+          "description": "Unit labels (translate here)."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "rating",
+      "name": "Rating",
+      "group": "Actions & forms",
+      "description": "Star rating input with keyboard support, or a read-only score.",
+      "files": [
+        "components/ui/rating.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Rating } from \"@/components/ui/rating\"\n\n<Rating value={value} onValueChange={setValue} />\n<Rating value={4} readOnly size=\"sm\" />",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "number",
+          "default": "— / 0",
+          "description": "Stars selected (0 = none). Clicking the current star clears it."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value) => void",
+          "default": "—",
+          "description": "Called on change."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "5",
+          "description": "Number of stars."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Display only."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "Star size."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "tag-input",
+      "name": "Tag Input",
+      "group": "Actions & forms",
+      "description": "A field that turns entries into removable chips. Handles Enter, comma, Backspace and pasted lists.",
+      "files": [
+        "components/ui/tag-input.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { TagInput } from \"@/components/ui/tag-input\"\n\n<TagInput value={tags} onValueChange={setTags} maxTags={8} />",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "string[]",
+          "default": "— / []",
+          "description": "The tags."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(tags) => void",
+          "default": "—",
+          "description": "Called on change."
+        },
+        {
+          "name": "maxTags",
+          "type": "number",
+          "default": "—",
+          "description": "Limit."
+        },
+        {
+          "name": "validate",
+          "type": "(tag) => boolean",
+          "default": "—",
+          "description": "Reject tags, e.g. invalid emails. Duplicates are always ignored."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "file-dropzone",
+      "name": "File Dropzone",
+      "group": "Actions & forms",
+      "description": "Drag-and-drop or click-to-browse file picker with type and size checks and a file list.",
+      "files": [
+        "components/ui/file-dropzone.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { FileDropzone } from \"@/components/ui/file-dropzone\"\n\n<FileDropzone accept=\"image/*,.pdf\" maxSize={5 * 1024 * 1024} onFilesChange={upload} />",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "default": "—",
+          "description": "Allowed types, like the input attribute."
+        },
+        {
+          "name": "maxSize",
+          "type": "number (bytes)",
+          "default": "—",
+          "description": "Bigger files are rejected with a message."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "default": "—",
+          "description": "Limit."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "true",
+          "description": "Allow several files."
+        },
+        {
+          "name": "files / onFilesChange",
+          "type": "File[] / (files) => void",
+          "default": "—",
+          "description": "Controlled list. Upload in the callback."
+        },
+        {
+          "name": "title / hint",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Text in the zone."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "notification-center",
+      "name": "Notification Center",
+      "group": "Overlays & feedback",
+      "description": "A bell with an unread count that opens a list of notifications, with mark-all-read.",
+      "files": [
+        "components/ui/notification-center.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "popover",
+        "button"
+      ],
+      "usage": "import { NotificationCenter } from \"@/components/ui/notification-center\"\n\n<NotificationCenter\n  items={items}\n  onMarkAllRead={markAll}\n  onItemClick={(n) => open(n)}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "NotificationItem[]",
+          "default": "—",
+          "description": "{ id, title, description?, time?, read?, icon?, tone? }"
+        },
+        {
+          "name": "onMarkAllRead",
+          "type": "() => void",
+          "default": "—",
+          "description": "Shows the Mark all read link."
+        },
+        {
+          "name": "onItemClick",
+          "type": "(item) => void",
+          "default": "—",
+          "description": "Makes rows clickable."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "E.g. a View all link."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"end\"",
+          "description": "Panel alignment."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "marquee",
+      "name": "Marquee",
+      "group": "Marketing",
+      "description": "An endless ticker for logos or headlines. Pauses on hover; stops for reduced motion.",
+      "files": [
+        "components/ui/marquee.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Marquee } from \"@/components/ui/marquee\"\n\n<Marquee duration={25}>\n  {logos.map((l) => <Logo key={l} name={l} />)}\n</Marquee>",
+      "props": [
+        {
+          "name": "duration",
+          "type": "number (s)",
+          "default": "30",
+          "description": "One full loop."
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "default": "false",
+          "description": "Scroll the other way."
+        },
+        {
+          "name": "vertical",
+          "type": "boolean",
+          "default": "false",
+          "description": "Scroll up instead."
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "default": "true",
+          "description": "Pause while hovered."
+        },
+        {
+          "name": "fade",
+          "type": "boolean",
+          "default": "true",
+          "description": "Fade the edges."
+        },
+        {
+          "name": "gap",
+          "type": "string",
+          "default": "\"2.5rem\"",
+          "description": "Space between items."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "glitch-text",
+      "name": "Glitch Text",
+      "group": "Marketing",
+      "description": "Display text with a pink/teal split and an occasional glitch flicker. Static for reduced motion.",
+      "files": [
+        "components/ui/glitch-text.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { GlitchText } from \"@/components/ui/glitch-text\"\n\n<GlitchText as=\"h1\" text=\"Wasted\" className=\"text-8xl\" />",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "—",
+          "description": "The text (also used for the colour layers)."
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"h1\" | \"h2\" | \"h3\" | \"p\"",
+          "default": "\"span\"",
+          "description": "Element."
+        },
+        {
+          "name": "animate",
+          "type": "boolean",
+          "default": "true",
+          "description": "false keeps the split without the flicker."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "hero-banner",
+      "name": "Hero Banner",
+      "group": "Marketing",
+      "description": "Landing-page hero: dusk sky, striped sunset sun and a perspective grid, with eyebrow, title, text and actions.",
+      "files": [
+        "components/ui/hero-banner.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { HeroBanner, HeroBannerActions, HeroBannerDescription, HeroBannerEyebrow, HeroBannerTitle } from \"@/components/ui/hero-banner\"\n\n<HeroBanner align=\"center\">\n  <HeroBannerEyebrow>New season</HeroBannerEyebrow>\n  <HeroBannerTitle>Welcome to <em>Vice nights</em></HeroBannerTitle>\n  <HeroBannerDescription>Ship a landing page that glows.</HeroBannerDescription>\n  <HeroBannerActions><Button variant=\"sunset\">Get started</Button></HeroBannerActions>\n</HeroBanner>",
+      "props": [
+        {
+          "name": "backdrop",
+          "type": "\"sunset\" | \"grid\" | \"plain\"",
+          "default": "\"sunset\"",
+          "description": "Sun and grid, grid only, or nothing."
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\"",
+          "default": "\"left\"",
+          "description": "Text alignment; the sun moves with it."
+        },
+        {
+          "name": "<em>",
+          "type": "—",
+          "default": "—",
+          "description": "Inside HeroBannerTitle, gets the sunset gradient."
+        }
+      ],
       "isNew": true
     }
   ]

@@ -3,6 +3,8 @@ import Link from "next/link"
 import { ThemeToggle } from "@/components/docs/theme-toggle"
 import { MobileNav } from "@/components/site/mobile-nav"
 import { Logo } from "@/components/site/logo"
+import { Search, type SearchSection } from "@/components/site/search"
+import { components, docsNav } from "@/lib/docs"
 import { siteConfig } from "@/lib/site"
 
 const links = [
@@ -10,6 +12,13 @@ const links = [
   { href: "/docs/components/button", label: "Components" },
   { href: "/docs/theming", label: "Theming" },
 ]
+
+// Only titles, links and one-line descriptions go to the browser, not the whole registry.
+const descriptions = new Map(components.map((c) => [`/docs/components/${c.slug}`, c.description]))
+const searchSections: SearchSection[] = docsNav.map((s) => ({
+  title: s.title,
+  items: s.items.map((i) => ({ title: i.title, href: i.href, isNew: i.isNew, description: descriptions.get(i.href) })),
+}))
 
 export function SiteHeader() {
   return (
@@ -25,6 +34,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <Search sections={searchSections} className="mr-1 w-36 sm:w-56 lg:w-72" />
           {siteConfig.github && (
             <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub repository" className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>

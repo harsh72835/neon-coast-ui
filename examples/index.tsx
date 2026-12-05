@@ -66,6 +66,20 @@ import ButtonGroupDemo from "./button-group-demo"
 import InputGroupDemo from "./input-group-demo"
 import ItemDemo from "./item-demo"
 import TypographyDemo from "./typography-demo"
+import PricingCardDemo from "./pricing-card-demo"
+import StatCardDemo from "./stat-card-demo"
+import FeatureCardDemo from "./feature-card-demo"
+import TestimonialDemo from "./testimonial-demo"
+import TimelineDemo from "./timeline-demo"
+import StepperDemo from "./stepper-demo"
+import CountdownDemo from "./countdown-demo"
+import RatingDemo from "./rating-demo"
+import TagInputDemo from "./tag-input-demo"
+import FileDropzoneDemo from "./file-dropzone-demo"
+import NotificationCenterDemo from "./notification-center-demo"
+import MarqueeDemo from "./marquee-demo"
+import GlitchTextDemo from "./glitch-text-demo"
+import HeroBannerDemo from "./hero-banner-demo"
 
 export const examples: Record<string, React.ComponentType> = {
   badge: BadgeDemo,
@@ -131,6 +145,20 @@ export const examples: Record<string, React.ComponentType> = {
   "input-group": InputGroupDemo,
   "item": ItemDemo,
   "typography": TypographyDemo,
+  "pricing-card": PricingCardDemo,
+  "stat-card": StatCardDemo,
+  "feature-card": FeatureCardDemo,
+  "testimonial": TestimonialDemo,
+  "timeline": TimelineDemo,
+  "stepper": StepperDemo,
+  "countdown": CountdownDemo,
+  "rating": RatingDemo,
+  "tag-input": TagInputDemo,
+  "file-dropzone": FileDropzoneDemo,
+  "notification-center": NotificationCenterDemo,
+  "marquee": MarqueeDemo,
+  "glitch-text": GlitchTextDemo,
+  "hero-banner": HeroBannerDemo,
 }
 
 export function Example({ slug }: { slug: string }) {

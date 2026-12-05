@@ -152,7 +152,7 @@ function Sidebar({
     >
       <div
         className={cn(
-          "sticky top-0 flex h-svh w-full flex-col overflow-hidden bg-card",
+          "sticky top-0 flex h-svh max-h-full w-full flex-col overflow-hidden bg-card",
           side === "left" ? "border-r-2 border-r-input" : "border-l-2 border-l-input"
         )}
       >
