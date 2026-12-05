@@ -1,0 +1,1899 @@
+{
+  "groups": [
+    "Actions & forms",
+    "Layout & data",
+    "Navigation",
+    "Overlays & feedback",
+    "Game HUD"
+  ],
+  "components": [
+    {
+      "slug": "button",
+      "name": "Button",
+      "group": "Actions & forms",
+      "description": "Display-face, uppercase actions with a neon glow. Adds sunset and neon variants to the stock shadcn Button.",
+      "files": [
+        "components/ui/button.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Button } from \"@/components/ui/button\"\n\n<Button variant=\"sunset\">Start job</Button>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"sunset\" | \"neon\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+          "default": "\"default\"",
+          "description": "Visual style. Use default or sunset at most once per view."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"icon\"",
+          "default": "\"default\"",
+          "description": "Height and padding."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render the child element (e.g. a Link) with button styling."
+        }
+      ]
+    },
+    {
+      "slug": "input",
+      "name": "Input",
+      "group": "Actions & forms",
+      "description": "Text field on the card surface with a teal neon focus glow.",
+      "files": [
+        "components/ui/input.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Input } from \"@/components/ui/input\"\n\n<Input placeholder=\"SUN-5ET\" />",
+      "props": [
+        {
+          "name": "aria-invalid",
+          "type": "boolean",
+          "default": "-",
+          "description": "Turns the border destructive red."
+        },
+        {
+          "name": "...props",
+          "type": "React.ComponentProps<\"input\">",
+          "default": "-",
+          "description": "All native input props."
+        }
+      ]
+    },
+    {
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "group": "Actions & forms",
+      "description": "Fills hot pink with a glow when checked. Built on Radix Checkbox.",
+      "files": [
+        "components/ui/checkbox.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-checkbox"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Checkbox } from \"@/components/ui/checkbox\"\n\n<Checkbox id=\"case\" defaultChecked />\n<label htmlFor=\"case\">Pick up the case</label>",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean | \"indeterminate\"",
+          "default": "-",
+          "description": "Controlled state."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial state when uncontrolled."
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean | \"indeterminate\") => void",
+          "default": "-",
+          "description": "Called when the state changes."
+        }
+      ]
+    },
+    {
+      "slug": "switch",
+      "name": "Switch",
+      "group": "Actions & forms",
+      "description": "Turns neon teal with a glow when on. Built on Radix Switch.",
+      "files": [
+        "components/ui/switch.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Switch } from \"@/components/ui/switch\"\n\n<Switch id=\"subtitles\" defaultChecked />",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "-",
+          "description": "Controlled state."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial state when uncontrolled."
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "default": "-",
+          "description": "Called when toggled."
+        }
+      ]
+    },
+    {
+      "slug": "slider",
+      "name": "Slider",
+      "group": "Actions & forms",
+      "description": "A slanted track with a sunset fill and a diamond thumb. One or two thumbs. Built on Radix Slider.",
+      "files": [
+        "components/ui/slider.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slider"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Slider } from \"@/components/ui/slider\"\n\n<Slider defaultValue={[70]} aria-label=\"Music volume\" />",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "number[]",
+          "default": "[min, max]",
+          "description": "One value per thumb."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number[]) => void",
+          "default": "-",
+          "description": "Called while dragging."
+        },
+        {
+          "name": "min / max / step",
+          "type": "number",
+          "default": "0 / 100 / 1",
+          "description": "Range and step."
+        }
+      ]
+    },
+    {
+      "slug": "card",
+      "name": "Card",
+      "group": "Layout & data",
+      "description": "Raised surface with display-face titles. Adds a gradient sunset border and a neon variant.",
+      "files": [
+        "components/ui/card.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\n<Card variant=\"sunset\">\n  <CardHeader>\n    <CardTitle>Marina pickup</CardTitle>\n    <CardDescription>Meet the contact before sunset.</CardDescription>\n  </CardHeader>\n  <CardContent>…</CardContent>\n  <CardFooter>…</CardFooter>\n</Card>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"sunset\" | \"neon\"",
+          "default": "\"default\"",
+          "description": "sunset for the featured item, neon for the selected one."
+        }
+      ]
+    },
+    {
+      "slug": "tabs",
+      "name": "Tabs",
+      "group": "Layout & data",
+      "description": "A game menu bar: uppercase labels, the active tab in pink with a glowing underline. Built on Radix Tabs.",
+      "files": [
+        "components/ui/tabs.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\n<Tabs defaultValue=\"map\">\n  <TabsList>\n    <TabsTrigger value=\"map\">Map</TabsTrigger>\n    <TabsTrigger value=\"brief\">Brief</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"map\">…</TabsContent>\n  <TabsContent value=\"brief\">…</TabsContent>\n</Tabs>",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "-",
+          "description": "The active tab."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": "-",
+          "description": "Called when the tab changes."
+        }
+      ]
+    },
+    {
+      "slug": "table",
+      "name": "Table",
+      "group": "Layout & data",
+      "description": "Leaderboards and lists: display-face headers, and a lit selected row.",
+      "files": [
+        "components/ui/table.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\n\n<Table>\n  <TableHeader>\n    <TableRow><TableHead>Player</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow data-state=\"selected\"><TableCell>You</TableCell></TableRow>\n  </TableBody>\n</Table>",
+      "props": [
+        {
+          "name": "data-state (TableRow)",
+          "type": "\"selected\"",
+          "default": "-",
+          "description": "Tints the row pink and lights a bar on its leading edge."
+        }
+      ]
+    },
+    {
+      "slug": "badge",
+      "name": "Badge",
+      "group": "Layout & data",
+      "description": "One or two uppercase words of status, with accent, neon and sunset tones.",
+      "files": [
+        "components/ui/badge.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Badge } from \"@/components/ui/badge\"\n\n<Badge variant=\"sunset\">Main job</Badge>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"secondary\" | \"accent\" | \"neon\" | \"sunset\" | \"destructive\" | \"outline\"",
+          "default": "\"default\"",
+          "description": "Tone. Tones carry meaning: accent = money, destructive = failed."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render the child element with badge styling."
+        }
+      ]
+    },
+    {
+      "slug": "dialog",
+      "name": "Dialog",
+      "group": "Overlays & feedback",
+      "description": "The shadcn Dialog with a blurred night overlay, a sunset-border panel and a display-face title.",
+      "files": [
+        "components/ui/dialog.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@/components/ui/dialog\"\n\n<Dialog>\n  <DialogTrigger asChild><Button>Open</Button></DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Take the job?</DialogTitle>\n      <DialogDescription>Pays $12,500 on delivery.</DialogDescription>\n    </DialogHeader>\n    <DialogFooter>…</DialogFooter>\n  </DialogContent>\n</Dialog>",
+      "props": [
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "default": "-",
+          "description": "Open state (Dialog)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "-",
+          "description": "Called when opened or closed (Dialog)."
+        },
+        {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the × in the corner (DialogContent)."
+        }
+      ]
+    },
+    {
+      "slug": "pause-menu",
+      "name": "Pause Menu",
+      "group": "Overlays & feedback",
+      "isNew": true,
+      "description": "A pause screen on top of Dialog: a big title and an option list you move through with the arrow keys.",
+      "files": [
+        "components/ui/pause-menu.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog"
+      ],
+      "usage": "import { PauseMenu } from \"@/components/ui/pause-menu\"\n\n<PauseMenu\n  open={paused}\n  onOpenChange={setPaused}\n  items={[\n    { label: \"Resume\", hint: \"Esc\", onSelect: () => setPaused(false) },\n    { label: \"Quit to menu\", destructive: true },\n  ]}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ label: string; hint?: string; onSelect?: () => void; destructive?: boolean; disabled?: boolean }[]",
+          "default": "-",
+          "description": "Options, top to bottom. Keep the destructive one last."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "\"Paused\"",
+          "description": "Big display-face title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Optional line under the title."
+        },
+        {
+          "name": "open / defaultOpen / onOpenChange",
+          "type": "boolean / boolean / (open: boolean) => void",
+          "default": "-",
+          "description": "Same as Dialog."
+        }
+      ]
+    },
+    {
+      "slug": "hud-toast",
+      "name": "HUD Toast",
+      "group": "Overlays & feedback",
+      "isNew": true,
+      "description": "A notification card with a coloured icon tile, title, detail, action and dismiss.",
+      "files": [
+        "components/ui/hud-toast.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { HudToast } from \"@/components/ui/hud-toast\"\n\n<HudToast tone=\"reward\" title=\"Job paid\" description=\"+$12,500 sent to your account.\" />",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"reward\" | \"warning\" | \"error\"",
+          "default": "\"info\"",
+          "description": "Tile colour and default icon."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Two or three words."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "One line of detail."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "default": "tone icon",
+          "description": "Replaces the default icon."
+        },
+        {
+          "name": "action",
+          "type": "{ label: string; onClick: () => void }",
+          "default": "-",
+          "description": "A text button under the description."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "default": "-",
+          "description": "Shows a × button."
+        }
+      ]
+    },
+    {
+      "slug": "sonner",
+      "name": "Toast (Sonner)",
+      "group": "Overlays & feedback",
+      "description": "A themed Sonner Toaster plus notify(), which pops a HUD Toast.",
+      "files": [
+        "components/ui/sonner.tsx"
+      ],
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "hud-toast"
+      ],
+      "usage": "// app/layout.tsx\nimport { Toaster } from \"@/components/ui/sonner\"\n<body>{children}<Toaster /></body>\n\n// anywhere in a client component\nimport { notify } from \"@/components/ui/sonner\"\nnotify({ tone: \"reward\", title: \"Job paid\", description: \"+$12,500\" })",
+      "props": [
+        {
+          "name": "notify(options)",
+          "type": "HudToast props + { duration?: number }",
+          "default": "-",
+          "description": "Shows a HUD Toast. Returns the toast id."
+        },
+        {
+          "name": "Toaster theme",
+          "type": "\"dark\" | \"light\" | \"system\"",
+          "default": "\"dark\"",
+          "description": "Sonner theme for plain toast() calls."
+        }
+      ]
+    },
+    {
+      "slug": "objective-banner",
+      "name": "Objective Banner",
+      "group": "Overlays & feedback",
+      "isNew": true,
+      "description": "A full-width announcement for a finished goal, a level-up or a failure, in neon script.",
+      "files": [
+        "components/ui/objective-banner.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { ObjectiveBanner } from \"@/components/ui/objective-banner\"\n\n<ObjectiveBanner title=\"Objective complete\" subtitle=\"Marina pickup\" reward=\"+$12,500\" />",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Shown in the script face."
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Display face, uppercase."
+        },
+        {
+          "name": "reward",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Short value in the mono face."
+        },
+        {
+          "name": "tone",
+          "type": "\"success\" | \"failure\" | \"info\"",
+          "default": "\"success\"",
+          "description": "success uses the sunset gradient."
+        }
+      ]
+    },
+    {
+      "slug": "heat-meter",
+      "name": "Heat Meter",
+      "group": "Game HUD",
+      "isNew": true,
+      "description": "A row of stars for a 0–max level: alert level, difficulty or rating.",
+      "files": [
+        "components/ui/heat-meter.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { HeatMeter } from \"@/components/ui/heat-meter\"\n\n<HeatMeter level={2} />",
+      "props": [
+        {
+          "name": "level",
+          "type": "number",
+          "default": "-",
+          "description": "Lit stars, 0 to max."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "5",
+          "description": "Total stars."
+        },
+        {
+          "name": "pulsing",
+          "type": "boolean",
+          "default": "false",
+          "description": "Blink the lit stars."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Heat level\"",
+          "description": "Accessible name (role=meter)."
+        }
+      ]
+    },
+    {
+      "slug": "progress",
+      "name": "Progress",
+      "group": "Game HUD",
+      "description": "A slanted HUD bar with health, armor and sunset tones, optionally split into cells.",
+      "files": [
+        "components/ui/progress.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-progress",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Progress } from \"@/components/ui/progress\"\n\n<Progress value={72} tone=\"health\" segmented aria-label=\"Health\" />",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "-",
+          "description": "0–100."
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"health\" | \"armor\" | \"sunset\"",
+          "default": "\"default\"",
+          "description": "Fill colour."
+        },
+        {
+          "name": "segmented",
+          "type": "boolean",
+          "default": "false",
+          "description": "Cut the bar into ten cells."
+        }
+      ]
+    },
+    {
+      "slug": "minimap-frame",
+      "name": "Minimap Frame",
+      "group": "Game HUD",
+      "isNew": true,
+      "description": "A round or square map frame with a neon edge, an orbiting compass N and a player arrow.",
+      "files": [
+        "components/ui/minimap-frame.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { MinimapFrame } from \"@/components/ui/minimap-frame\"\n\n<MinimapFrame heading={heading}>\n  <img src=\"/map.png\" alt=\"\" style={{ transform: `rotate(${-heading}deg)` }} />\n</MinimapFrame>",
+      "props": [
+        {
+          "name": "heading",
+          "type": "number",
+          "default": "0",
+          "description": "Degrees, 0 = north."
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "default": "\"circle\"",
+          "description": "Frame shape."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "128, 176 or 240px."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "street grid",
+          "description": "Your map layer."
+        }
+      ]
+    },
+    {
+      "slug": "money-counter",
+      "name": "Money Counter",
+      "group": "Game HUD",
+      "isNew": true,
+      "description": "Cash that counts up to each new value and flashes the difference.",
+      "files": [
+        "components/ui/money-counter.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { MoneyCounter } from \"@/components/ui/money-counter\"\n\n<MoneyCounter value={cash} size=\"lg\" />",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "-",
+          "description": "The amount."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "default": "\"$\"",
+          "description": "Prefix."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "700",
+          "description": "Count-up in ms. Skipped with reduced motion."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "Text size."
+        }
+      ]
+    },
+    {
+      "slug": "phone-panel",
+      "name": "Phone Panel",
+      "group": "Game HUD",
+      "isNew": true,
+      "description": "An in-game phone with an app grid and chat bubbles.",
+      "files": [
+        "components/ui/phone-panel.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { PhoneAppGrid, PhoneMessage, PhonePanel } from \"@/components/ui/phone-panel\"\n\n<PhonePanel title=\"Rosa\">\n  <PhoneMessage sender=\"Rosa\">Boat leaves at sunset.</PhoneMessage>\n  <PhoneMessage from=\"me\">On my way.</PhoneMessage>\n</PhonePanel>",
+      "props": [
+        {
+          "name": "time / title",
+          "type": "string / ReactNode",
+          "default": "\"21:47\" / -",
+          "description": "PhonePanel status bar and heading."
+        },
+        {
+          "name": "apps",
+          "type": "{ label; icon; tone?; badge?; onSelect? }[]",
+          "default": "-",
+          "description": "PhoneAppGrid tiles."
+        },
+        {
+          "name": "from / sender",
+          "type": "\"me\" | \"them\" / string",
+          "default": "\"them\" / -",
+          "description": "PhoneMessage side and sender label."
+        }
+      ]
+    },
+    {
+      "slug": "label",
+      "name": "Label",
+      "group": "Actions & forms",
+      "description": "Small uppercase field labels. Built on Radix Label.",
+      "files": [
+        "components/ui/label.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-label"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Label } from \"@/components/ui/label\"\n\n<Label htmlFor=\"email\">Email</Label>",
+      "props": [
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "default": "-",
+          "description": "The id of the field it labels."
+        }
+      ]
+    },
+    {
+      "slug": "textarea",
+      "name": "Textarea",
+      "group": "Actions & forms",
+      "description": "Multi-line text field with a teal neon focus glow.",
+      "files": [
+        "components/ui/textarea.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Textarea } from \"@/components/ui/textarea\"\n\n<Textarea placeholder=\"Tell us what you’re building…\" />",
+      "props": [
+        {
+          "name": "aria-invalid",
+          "type": "boolean",
+          "default": "-",
+          "description": "Turns the border red."
+        },
+        {
+          "name": "...props",
+          "type": "React.ComponentProps<\"textarea\">",
+          "default": "-",
+          "description": "All native textarea props."
+        }
+      ]
+    },
+    {
+      "slug": "select",
+      "name": "Select",
+      "group": "Actions & forms",
+      "description": "A dropdown picker with a sunset-border list. Built on Radix Select.",
+      "files": [
+        "components/ui/select.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"pro\">\n  <SelectTrigger className=\"w-56\"><SelectValue placeholder=\"Choose a plan\" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"free\">Free</SelectItem>\n    <SelectItem value=\"pro\">Pro</SelectItem>\n  </SelectContent>\n</Select>",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "-",
+          "description": "The chosen item (Select)."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": "-",
+          "description": "Called on pick (Select)."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\"",
+          "default": "\"default\"",
+          "description": "Trigger height (SelectTrigger)."
+        }
+      ]
+    },
+    {
+      "slug": "radio-group",
+      "name": "Radio Group",
+      "group": "Actions & forms",
+      "description": "Pick one of a few options; the chosen ring glows pink. Built on Radix Radio Group.",
+      "files": [
+        "components/ui/radio-group.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-radio-group"
+      ],
+      "registryDependencies": [],
+      "usage": "import { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\"\n\n<RadioGroup defaultValue=\"monthly\">\n  <RadioGroupItem value=\"monthly\" id=\"m\" /> <Label htmlFor=\"m\">Monthly</Label>\n</RadioGroup>",
+      "props": [
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "-",
+          "description": "The chosen item."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "default": "-",
+          "description": "Called on change."
+        }
+      ]
+    },
+    {
+      "slug": "avatar",
+      "name": "Avatar",
+      "group": "Layout & data",
+      "description": "Round profile picture with initials fallback and an optional sunset ring. Built on Radix Avatar.",
+      "files": [
+        "components/ui/avatar.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\n\n<Avatar ring>\n  <AvatarImage src=\"/me.png\" alt=\"Harsh\" />\n  <AvatarFallback>HK</AvatarFallback>\n</Avatar>",
+      "props": [
+        {
+          "name": "ring",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sunset gradient ring (Avatar)."
+        },
+        {
+          "name": "src / alt",
+          "type": "string",
+          "default": "-",
+          "description": "AvatarImage."
+        }
+      ]
+    },
+    {
+      "slug": "accordion",
+      "name": "Accordion",
+      "group": "Layout & data",
+      "description": "Collapsible sections with display-face triggers. Built on Radix Accordion.",
+      "files": [
+        "components/ui/accordion.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-accordion"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@/components/ui/accordion\"\n\n<Accordion type=\"single\" collapsible>\n  <AccordionItem value=\"a\">\n    <AccordionTrigger>Is it free?</AccordionTrigger>\n    <AccordionContent>Yes. MIT licensed.</AccordionContent>\n  </AccordionItem>\n</Accordion>",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "default": "-",
+          "description": "One or many open at once."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Allow closing the open one (single)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "default": "-",
+          "description": "Initially open item(s)."
+        }
+      ]
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "group": "Navigation",
+      "description": "Page links; the current page is a tilted glowing button.",
+      "files": [
+        "components/ui/pagination.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "usage": "import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from \"@/components/ui/pagination\"\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious href=\"#\" /></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\" isActive>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext href=\"#\" /></PaginationItem>\n  </PaginationContent>\n</Pagination>",
+      "props": [
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "default": "false",
+          "description": "Marks the current page (PaginationLink)."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "-",
+          "description": "Link target."
+        }
+      ]
+    },
+    {
+      "slug": "skeleton",
+      "name": "Skeleton",
+      "group": "Layout & data",
+      "description": "Loading placeholder with a slow pink sweep.",
+      "files": [
+        "components/ui/skeleton.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Skeleton } from \"@/components/ui/skeleton\"\n\n<Skeleton className=\"h-4 w-48\" />",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "default": "-",
+          "description": "Size and shape it like the content it replaces."
+        }
+      ]
+    },
+    {
+      "slug": "tooltip",
+      "name": "Tooltip",
+      "group": "Overlays & feedback",
+      "description": "A tiny sunset sticker on hover or focus. Built on Radix Tooltip.",
+      "files": [
+        "components/ui/tooltip.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\n<Tooltip>\n  <TooltipTrigger asChild><Button size=\"icon\" aria-label=\"Settings\">…</Button></TooltipTrigger>\n  <TooltipContent>Settings</TooltipContent>\n</Tooltip>",
+      "props": [
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "\"top\"",
+          "description": "TooltipContent placement."
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": "Gap from the trigger."
+        }
+      ]
+    },
+    {
+      "slug": "dropdown-menu",
+      "name": "Dropdown Menu",
+      "group": "Overlays & feedback",
+      "description": "Action menu with a sunset-border panel. Built on Radix Dropdown Menu.",
+      "files": [
+        "components/ui/dropdown-menu.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": [],
+      "usage": "import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\n<DropdownMenu>\n  <DropdownMenuTrigger asChild><Button variant=\"outline\">My account</Button></DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Profile</DropdownMenuItem>\n    <DropdownMenuItem variant=\"destructive\">Log out</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"destructive\"",
+          "default": "\"default\"",
+          "description": "DropdownMenuItem tone."
+        },
+        {
+          "name": "inset",
+          "type": "boolean",
+          "default": "false",
+          "description": "Indent to line up with items that have icons."
+        }
+      ]
+    },
+    {
+      "slug": "sheet",
+      "name": "Sheet",
+      "group": "Overlays & feedback",
+      "description": "A side panel with a glowing sunset edge. Built on Radix Dialog.",
+      "files": [
+        "components/ui/sheet.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from \"@/components/ui/sheet\"\n\n<Sheet>\n  <SheetTrigger asChild><Button>Edit profile</Button></SheetTrigger>\n  <SheetContent side=\"right\">\n    <SheetHeader><SheetTitle>Edit profile</SheetTitle></SheetHeader>\n  </SheetContent>\n</Sheet>",
+      "props": [
+        {
+          "name": "side",
+          "type": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+          "default": "\"right\"",
+          "description": "Which edge it slides from (SheetContent)."
+        },
+        {
+          "name": "open / onOpenChange",
+          "type": "boolean / (open: boolean) => void",
+          "default": "-",
+          "description": "Sheet state."
+        }
+      ]
+    },
+    {
+      "slug": "alert",
+      "name": "Alert",
+      "group": "Overlays & feedback",
+      "description": "Inline message with info, success, warning, destructive and sunset tones.",
+      "files": [
+        "components/ui/alert.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\n\n<Alert variant=\"success\">\n  <CheckIcon />\n  <AlertTitle>Deployed</AlertTitle>\n  <AlertDescription>Your site is live.</AlertDescription>\n</Alert>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"destructive\" | \"sunset\"",
+          "default": "\"default\"",
+          "description": "Border and icon colour."
+        }
+      ]
+    },
+    {
+      "slug": "breadcrumb",
+      "name": "Breadcrumb",
+      "group": "Navigation",
+      "description": "Where you are, with pink slash separators and an underlined current page.",
+      "files": [
+        "components/ui/breadcrumb.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\n\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/docs\">Docs</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": "BreadcrumbLink: render your router's Link."
+        }
+      ]
+    },
+    {
+      "slug": "command",
+      "name": "Command",
+      "group": "Navigation",
+      "description": "A filterable command list and ⌘K palette. Built on cmdk.",
+      "files": [
+        "components/ui/command.tsx"
+      ],
+      "dependencies": [
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "dialog"
+      ],
+      "usage": "import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from \"@/components/ui/command\"\n\n<CommandDialog open={open} onOpenChange={setOpen}>\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results</CommandEmpty>\n    <CommandGroup heading=\"Components\">\n      <CommandItem onSelect={() => router.push(\"/docs/components/button\")}>Button</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</CommandDialog>",
+      "props": [
+        {
+          "name": "open / onOpenChange",
+          "type": "boolean / (open: boolean) => void",
+          "default": "-",
+          "description": "CommandDialog state."
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "CommandGroup title."
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: string) => void",
+          "default": "-",
+          "description": "CommandItem: run on click or Enter."
+        }
+      ]
+    },
+    {
+      "slug": "separator",
+      "name": "Separator",
+      "group": "Layout & data",
+      "description": "A divider: hairline, sunset gradient bar or dashed. Built on Radix Separator.",
+      "files": [
+        "components/ui/separator.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-separator"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Separator } from \"@/components/ui/separator\"\n\n<Separator variant=\"sunset\" />",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"sunset\" | \"dashed\"",
+          "default": "\"default\"",
+          "description": "Line style."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "Direction."
+        }
+      ]
+    },
+    {
+      "slug": "kbd",
+      "name": "Kbd",
+      "group": "Layout & data",
+      "description": "Keyboard keys drawn as mono keycaps.",
+      "files": [
+        "components/ui/kbd.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\n<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "The key label."
+        }
+      ]
+    },
+    {
+      "slug": "toggle",
+      "name": "Toggle",
+      "group": "Actions & forms",
+      "description": "A two-state button that fills pink when on. Built on Radix Toggle.",
+      "files": [
+        "components/ui/toggle.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-toggle",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle aria-label=\"Bold\">B</Toggle>",
+      "props": [
+        {
+          "name": "pressed / defaultPressed",
+          "type": "boolean",
+          "default": "false",
+          "description": "State."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "default": "\"default\"",
+          "description": "Style."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "Size."
+        }
+      ]
+    },
+    {
+      "slug": "toggle-group",
+      "name": "Toggle Group",
+      "group": "Actions & forms",
+      "description": "A segmented control for one or several options. Built on Radix Toggle Group.",
+      "files": [
+        "components/ui/toggle-group.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-toggle-group"
+      ],
+      "registryDependencies": [
+        "toggle"
+      ],
+      "usage": "import { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\n<ToggleGroup type=\"single\" defaultValue=\"week\">\n  <ToggleGroupItem value=\"day\">Day</ToggleGroupItem>\n  <ToggleGroupItem value=\"week\">Week</ToggleGroupItem>\n</ToggleGroup>",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "default": "-",
+          "description": "One or many."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string | string[]",
+          "default": "-",
+          "description": "Chosen item(s)."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "default": "\"default\"",
+          "description": "Track style."
+        }
+      ]
+    },
+    {
+      "slug": "popover",
+      "name": "Popover",
+      "group": "Overlays & feedback",
+      "description": "A click-to-open panel with a sunset border. Built on Radix Popover.",
+      "files": [
+        "components/ui/popover.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\n<Popover>\n  <PopoverTrigger asChild><Button variant=\"outline\">Dimensions</Button></PopoverTrigger>\n  <PopoverContent>…</PopoverContent>\n</Popover>",
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"center\"",
+          "description": "PopoverContent alignment."
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": "Gap from the trigger."
+        }
+      ]
+    },
+    {
+      "slug": "hover-card",
+      "name": "Hover Card",
+      "group": "Overlays & feedback",
+      "description": "A preview card on hover, with a neon teal edge. Built on Radix Hover Card.",
+      "files": [
+        "components/ui/hover-card.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-hover-card"
+      ],
+      "registryDependencies": [],
+      "usage": "import { HoverCard, HoverCardContent, HoverCardTrigger } from \"@/components/ui/hover-card\"\n\n<HoverCard>\n  <HoverCardTrigger asChild><a href=\"/u/neoncoast\">@neoncoast</a></HoverCardTrigger>\n  <HoverCardContent>…</HoverCardContent>\n</HoverCard>",
+      "props": [
+        {
+          "name": "openDelay / closeDelay",
+          "type": "number",
+          "default": "700 / 300",
+          "description": "Hover timing (HoverCard)."
+        }
+      ]
+    },
+    {
+      "slug": "alert-dialog",
+      "name": "Alert Dialog",
+      "group": "Overlays & feedback",
+      "description": "A confirmation that must be answered. Built on Radix Alert Dialog.",
+      "files": [
+        "components/ui/alert-dialog.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-alert-dialog"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "usage": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\n\n<AlertDialog>\n  <AlertDialogTrigger asChild><Button variant=\"destructive\">Delete project</Button></AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n      <AlertDialogDescription>You can’t undo it.</AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "Button variant",
+          "default": "\"default\"",
+          "description": "AlertDialogAction style, e.g. destructive."
+        }
+      ]
+    },
+    {
+      "slug": "context-menu",
+      "name": "Context Menu",
+      "group": "Overlays & feedback",
+      "description": "A right-click menu with a sunset-border panel. Built on Radix Context Menu.",
+      "files": [
+        "components/ui/context-menu.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-context-menu"
+      ],
+      "registryDependencies": [],
+      "usage": "import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from \"@/components/ui/context-menu\"\n\n<ContextMenu>\n  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem>Duplicate</ContextMenuItem>\n    <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"destructive\"",
+          "default": "\"default\"",
+          "description": "ContextMenuItem tone."
+        }
+      ]
+    },
+    {
+      "slug": "spinner",
+      "name": "Spinner",
+      "group": "Overlays & feedback",
+      "description": "A sunset-gradient loading spinner.",
+      "files": [
+        "components/ui/spinner.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Spinner } from \"@/components/ui/spinner\"\n\n<Button disabled><Spinner className=\"size-4\" label=\"Saving\" />Saving</Button>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Loading\"",
+          "description": "Accessible name."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "size-5",
+          "description": "Size with size-* classes."
+        }
+      ]
+    },
+    {
+      "slug": "calendar",
+      "name": "Calendar",
+      "group": "Actions & forms",
+      "description": "A month calendar with pink selected days and a teal today ring. Built on react-day-picker.",
+      "files": [
+        "components/ui/calendar.tsx"
+      ],
+      "dependencies": [
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "usage": "import { Calendar } from \"@/components/ui/calendar\"\n\nconst [date, setDate] = React.useState<Date | undefined>(new Date())\n<Calendar mode=\"single\" selected={date} onSelect={setDate} />",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"single\" | \"range\" | \"multiple\"",
+          "default": "-",
+          "description": "How many days can be picked."
+        },
+        {
+          "name": "selected / onSelect",
+          "type": "Date | DateRange / (value) => void",
+          "default": "-",
+          "description": "Picked value."
+        },
+        {
+          "name": "numberOfMonths",
+          "type": "number",
+          "default": "1",
+          "description": "Months side by side."
+        }
+      ]
+    },
+    {
+      "slug": "date-picker",
+      "name": "Date Picker",
+      "group": "Actions & forms",
+      "description": "A date field that opens the Calendar in a Popover, plus a range version.",
+      "files": [
+        "components/ui/date-picker.tsx"
+      ],
+      "dependencies": [
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover"
+      ],
+      "usage": "import { DatePicker } from \"@/components/ui/date-picker\"\n\n<DatePicker value={date} onChange={setDate} locale=\"en-IN\" />",
+      "props": [
+        {
+          "name": "value / onChange",
+          "type": "Date / (date?: Date) => void",
+          "default": "-",
+          "description": "DatePicker value."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "browser",
+          "description": "Label format, e.g. en-IN."
+        },
+        {
+          "name": "DateRangePicker",
+          "type": "{ from, to }",
+          "default": "-",
+          "description": "Two months, pick a range."
+        }
+      ]
+    },
+    {
+      "slug": "combobox",
+      "name": "Combobox",
+      "group": "Actions & forms",
+      "description": "A searchable select built from Popover and Command.",
+      "files": [
+        "components/ui/combobox.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "command",
+        "popover"
+      ],
+      "usage": "import { Combobox } from \"@/components/ui/combobox\"\n\n<Combobox\n  options={[{ value: \"next\", label: \"Next.js\" }, { value: \"vite\", label: \"Vite\" }]}\n  value={value}\n  onValueChange={setValue}\n/>",
+      "props": [
+        {
+          "name": "options",
+          "type": "{ value; label; disabled? }[]",
+          "default": "-",
+          "description": "Choices."
+        },
+        {
+          "name": "value / onValueChange",
+          "type": "string / (v: string) => void",
+          "default": "-",
+          "description": "Picked value."
+        },
+        {
+          "name": "placeholder / searchPlaceholder / emptyText",
+          "type": "string",
+          "default": "-",
+          "description": "Copy."
+        }
+      ]
+    },
+    {
+      "slug": "input-otp",
+      "name": "Input OTP",
+      "group": "Actions & forms",
+      "description": "One keycap per digit for verification codes. Built on input-otp.",
+      "files": [
+        "components/ui/input-otp.tsx"
+      ],
+      "dependencies": [
+        "input-otp"
+      ],
+      "registryDependencies": [],
+      "usage": "import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from \"@/components/ui/input-otp\"\n\n<InputOTP maxLength={6}>\n  <InputOTPGroup><InputOTPSlot index={0} /><InputOTPSlot index={1} /><InputOTPSlot index={2} /></InputOTPGroup>\n  <InputOTPSeparator />\n  <InputOTPGroup><InputOTPSlot index={3} /><InputOTPSlot index={4} /><InputOTPSlot index={5} /></InputOTPGroup>\n</InputOTP>",
+      "props": [
+        {
+          "name": "maxLength",
+          "type": "number",
+          "default": "-",
+          "description": "Number of digits."
+        },
+        {
+          "name": "value / onChange",
+          "type": "string / (v: string) => void",
+          "default": "-",
+          "description": "The code."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "default": "-",
+          "description": "InputOTPSlot position."
+        }
+      ]
+    },
+    {
+      "slug": "data-table",
+      "name": "Data Table",
+      "group": "Layout & data",
+      "description": "Sortable, filterable, paginated table on TanStack Table.",
+      "files": [
+        "components/ui/data-table.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "table",
+        "input",
+        "button"
+      ],
+      "usage": "import { DataTable, DataTableColumnHeader } from \"@/components/ui/data-table\"\n\nconst columns: ColumnDef<Invoice>[] = [\n  { accessorKey: \"customer\", header: ({ column }) => <DataTableColumnHeader column={column} title=\"Customer\" /> },\n]\n<DataTable columns={columns} data={invoices} filterColumn=\"customer\" />",
+      "props": [
+        {
+          "name": "columns",
+          "type": "ColumnDef<TData>[]",
+          "default": "-",
+          "description": "TanStack column definitions."
+        },
+        {
+          "name": "filterColumn",
+          "type": "string",
+          "default": "-",
+          "description": "Column the search box filters."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "default": "5",
+          "description": "Rows per page."
+        }
+      ]
+    },
+    {
+      "slug": "drawer",
+      "name": "Drawer",
+      "group": "Overlays & feedback",
+      "description": "A bottom sheet you drag to close, with a sunset handle. Built on vaul.",
+      "files": [
+        "components/ui/drawer.tsx"
+      ],
+      "dependencies": [
+        "vaul"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from \"@/components/ui/drawer\"\n\n<Drawer>\n  <DrawerTrigger asChild><Button>Open</Button></DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader><DrawerTitle>Daily goal</DrawerTitle></DrawerHeader>\n  </DrawerContent>\n</Drawer>",
+      "props": [
+        {
+          "name": "open / onOpenChange",
+          "type": "boolean / (open: boolean) => void",
+          "default": "-",
+          "description": "Drawer state."
+        }
+      ]
+    },
+    {
+      "slug": "menubar",
+      "name": "Menubar",
+      "group": "Navigation",
+      "description": "An app menu bar (File, Edit, View). Built on Radix Menubar.",
+      "files": [
+        "components/ui/menubar.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-menubar"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger } from \"@/components/ui/menubar\"\n\n<Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent><MenubarItem>New tab</MenubarItem></MenubarContent>\n  </MenubarMenu>\n</Menubar>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"destructive\"",
+          "default": "\"default\"",
+          "description": "MenubarItem tone."
+        }
+      ]
+    },
+    {
+      "slug": "navigation-menu",
+      "name": "Navigation Menu",
+      "group": "Navigation",
+      "description": "Site header navigation with dropdown panels. Built on Radix Navigation Menu.",
+      "files": [
+        "components/ui/navigation-menu.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-navigation-menu",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from \"@/components/ui/navigation-menu\"\n\n<NavigationMenu>\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Components</NavigationMenuTrigger>\n      <NavigationMenuContent>…</NavigationMenuContent>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>",
+      "props": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": "false",
+          "description": "NavigationMenuLink: the current page."
+        },
+        {
+          "name": "navigationMenuTriggerStyle()",
+          "type": "function",
+          "default": "-",
+          "description": "Style a plain link like a trigger."
+        }
+      ]
+    },
+    {
+      "slug": "collapsible",
+      "name": "Collapsible",
+      "group": "Layout & data",
+      "description": "Show and hide one section. Built on Radix Collapsible.",
+      "files": [
+        "components/ui/collapsible.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-collapsible"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from \"@/components/ui/collapsible\"\n\n<Collapsible>\n  <CollapsibleTrigger>Show more</CollapsibleTrigger>\n  <CollapsibleContent>…</CollapsibleContent>\n</Collapsible>",
+      "props": [
+        {
+          "name": "open / defaultOpen / onOpenChange",
+          "type": "boolean / boolean / (open: boolean) => void",
+          "default": "-",
+          "description": "State."
+        }
+      ]
+    },
+    {
+      "slug": "scroll-area",
+      "name": "Scroll Area",
+      "group": "Layout & data",
+      "description": "A scrolling box with a sunset-gradient thumb. Built on Radix Scroll Area.",
+      "files": [
+        "components/ui/scroll-area.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-scroll-area"
+      ],
+      "registryDependencies": [],
+      "usage": "import { ScrollArea } from \"@/components/ui/scroll-area\"\n\n<ScrollArea className=\"h-64 w-56 rounded-lg border\">…</ScrollArea>",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "default": "-",
+          "description": "Give it a height."
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "default": "\"vertical\"",
+          "description": "ScrollBar direction."
+        }
+      ]
+    },
+    {
+      "slug": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "group": "Layout & data",
+      "description": "Keeps media at a fixed shape. Built on Radix Aspect Ratio.",
+      "files": [
+        "components/ui/aspect-ratio.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-aspect-ratio"
+      ],
+      "registryDependencies": [],
+      "usage": "import { AspectRatio } from \"@/components/ui/aspect-ratio\"\n\n<AspectRatio ratio={16 / 9}><img src=\"/hero.jpg\" alt=\"\" className=\"size-full object-cover\" /></AspectRatio>",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "number",
+          "default": "1",
+          "description": "Width divided by height."
+        }
+      ]
+    },
+    {
+      "slug": "empty",
+      "name": "Empty",
+      "group": "Overlays & feedback",
+      "description": "An empty state with a sunset icon tile and one clear action.",
+      "files": [
+        "components/ui/empty.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"@/components/ui/empty\"\n\n<Empty>\n  <EmptyHeader>\n    <EmptyMedia variant=\"icon\"><BoxIcon /></EmptyMedia>\n    <EmptyTitle>No projects yet</EmptyTitle>\n    <EmptyDescription>Create your first project.</EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent><Button variant=\"sunset\">New project</Button></EmptyContent>\n</Empty>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"icon\"",
+          "default": "\"default\"",
+          "description": "EmptyMedia: plain, or the sunset tile."
+        }
+      ]
+    },
+    {
+      "slug": "sidebar",
+      "name": "Sidebar",
+      "group": "Navigation",
+      "description": "App sidebar that collapses to icons, slides off-canvas, remembers its state and opens as a sheet on phones. ⌘B toggles it.",
+      "files": [
+        "components/ui/sidebar.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "separator",
+        "sheet"
+      ],
+      "usage": "import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from \"@/components/ui/sidebar\"\n\n<SidebarProvider>\n  <Sidebar collapsible=\"icon\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Platform</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem><SidebarMenuButton isActive>Dashboard</SidebarMenuButton></SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset><SidebarTrigger /></SidebarInset>\n</SidebarProvider>",
+      "props": [
+        {
+          "name": "collapsible",
+          "type": "\"icon\" | \"offcanvas\" | \"none\"",
+          "default": "\"offcanvas\"",
+          "description": "Sidebar: how it collapses."
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "default": "\"left\"",
+          "description": "Sidebar: which edge."
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "default": "false",
+          "description": "SidebarMenuButton: marks the current page (pink fill + glow)."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "true",
+          "description": "SidebarProvider: open on first load."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "field",
+      "name": "Field",
+      "group": "Actions & forms",
+      "description": "Form layout parts — label, control, help text and error — that work with any form library.",
+      "files": [
+        "components/ui/field.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "label",
+        "separator"
+      ],
+      "usage": "import { Field, FieldDescription, FieldError, FieldLabel } from \"@/components/ui/field\"\n\n<Field data-invalid={!!error}>\n  <FieldLabel htmlFor=\"email\">Email</FieldLabel>\n  <Input id=\"email\" aria-invalid={!!error} />\n  <FieldDescription>We never share it.</FieldDescription>\n  <FieldError errors={[error]} />\n</Field>",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+          "default": "\"vertical\"",
+          "description": "Field: label above or beside the control."
+        },
+        {
+          "name": "errors",
+          "type": "Array<{ message?: string }>",
+          "default": "—",
+          "description": "FieldError: messages from your validator."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "chart",
+      "name": "Chart",
+      "group": "Layout & data",
+      "description": "Recharts wrapper that maps a config to theme colors, with a sunset tooltip and mono axes.",
+      "files": [
+        "components/ui/chart.tsx"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [],
+      "usage": "import { Bar, BarChart, XAxis } from \"recharts\"\nimport { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from \"@/components/ui/chart\"\n\nconst config = { visits: { label: \"Visits\", color: \"var(--primary)\" } } satisfies ChartConfig\n\n<ChartContainer config={config} className=\"h-56\">\n  <BarChart data={data}>\n    <XAxis dataKey=\"month\" />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey=\"visits\" fill=\"var(--color-visits)\" radius={6} />\n  </BarChart>\n</ChartContainer>",
+      "props": [
+        {
+          "name": "config",
+          "type": "ChartConfig",
+          "default": "—",
+          "description": "ChartContainer: label and color per series; exposes --color-<key>."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "carousel",
+      "name": "Carousel",
+      "group": "Layout & data",
+      "description": "Embla carousel with round arrow buttons, arrow-key support and sunset dots.",
+      "files": [
+        "components/ui/carousel.tsx"
+      ],
+      "dependencies": [
+        "embla-carousel-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "usage": "import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from \"@/components/ui/carousel\"\n\n<Carousel aria-label=\"Featured\">\n  <CarouselContent>\n    <CarouselItem>Slide 1</CarouselItem>\n    <CarouselItem>Slide 2</CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious /><CarouselNext />\n  <CarouselDots />\n</Carousel>",
+      "props": [
+        {
+          "name": "opts",
+          "type": "EmblaOptionsType",
+          "default": "—",
+          "description": "Carousel: Embla options such as loop or align."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "Carousel: scroll direction."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "resizable",
+      "name": "Resizable",
+      "group": "Layout & data",
+      "description": "Resizable panels with a teal-on-hover, pink-when-dragged handle.",
+      "files": [
+        "components/ui/resizable.tsx"
+      ],
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [],
+      "usage": "import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from \"@/components/ui/resizable\"\n\n<ResizablePanelGroup direction=\"horizontal\">\n  <ResizablePanel defaultSize={30}>Files</ResizablePanel>\n  <ResizableHandle withHandle />\n  <ResizablePanel>Editor</ResizablePanel>\n</ResizablePanelGroup>",
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "—",
+          "description": "ResizablePanelGroup: split direction."
+        },
+        {
+          "name": "withHandle",
+          "type": "boolean",
+          "default": "false",
+          "description": "ResizableHandle: show a grip."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "button-group",
+      "name": "Button Group",
+      "group": "Actions & forms",
+      "description": "Joins buttons into one bar with shared edges, with text cells and separators.",
+      "files": [
+        "components/ui/button-group.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "separator"
+      ],
+      "usage": "import { ButtonGroup, ButtonGroupSeparator } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button>Deploy</Button>\n  <ButtonGroupSeparator />\n  <Button size=\"icon\" aria-label=\"More\">▾</Button>\n</ButtonGroup>",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "ButtonGroup: layout direction."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "input-group",
+      "name": "Input Group",
+      "group": "Actions & forms",
+      "description": "An input or textarea with icons, text, hints or buttons inside its border; glows teal on focus.",
+      "files": [
+        "components/ui/input-group.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "usage": "import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from \"@/components/ui/input-group\"\n\n<InputGroup>\n  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>\n  <InputGroupInput placeholder=\"vice-city\" />\n  <InputGroupAddon align=\"inline-end\"><InputGroupText>.app</InputGroupText></InputGroupAddon>\n</InputGroup>",
+      "props": [
+        {
+          "name": "align",
+          "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+          "default": "\"inline-start\"",
+          "description": "InputGroupAddon: where the addon sits."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "item",
+      "name": "Item",
+      "group": "Layout & data",
+      "description": "List rows with media, title, description and actions — for files, people, deployments and settings.",
+      "files": [
+        "components/ui/item.tsx"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "separator"
+      ],
+      "usage": "import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from \"@/components/ui/item\"\n\n<Item variant=\"outline\">\n  <ItemContent>\n    <ItemTitle>Production deploy</ItemTitle>\n    <ItemDescription>main · 2 min ago</ItemDescription>\n  </ItemContent>\n  <ItemActions><Button size=\"sm\" variant=\"outline\">View</Button></ItemActions>\n</Item>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | \"muted\" | \"neon\"",
+          "default": "\"default\"",
+          "description": "Item: surface style; neon adds a teal edge and glow."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "description": "Item: padding."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": "Item: render as your link."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "typography",
+      "name": "Typography",
+      "group": "Layout & data",
+      "description": "Heading, paragraph, quote, list and code styles, plus one glowing script line for banners.",
+      "files": [
+        "components/ui/typography.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Blockquote, H1, Lead, NeonScript, P } from \"@/components/ui/typography\"\n\n<H1>Welcome to the coast</H1>\n<Lead>Components for apps that glow.</Lead>\n<P>Body copy in Inter.</P>\n<NeonScript>Vice nights</NeonScript>",
+      "props": [],
+      "isNew": true
+    }
+  ]
+}
