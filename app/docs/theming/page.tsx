@@ -33,7 +33,11 @@ export default async function ThemingPage() {
   const css = await readSource("app/globals.css")
   return (
     <article>
-      <DocHeader eyebrow="Getting started" title="Theming" description="Neon Coast keeps shadcn/ui's token names, so every component reads the same CSS variables. Night lives in .dark, Day in :root." />
+      <DocHeader eyebrow="Getting started" title="Theming" description="Neon Coast keeps shadcn/ui's token names, so every component reads the same CSS variables. Night lives in .dark, Day in :root.">
+        <p>
+          <a href="/themes" className="font-semibold text-primary hover:underline">Open the theme customiser →</a>
+        </p>
+      </DocHeader>
       <H2 id="colors">Colors</H2>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {tokens.map(([name, use]) => (

@@ -11,6 +11,7 @@ const links = [
   { href: "/docs", label: "Docs" },
   { href: "/docs/components/button", label: "Components" },
   { href: "/docs/theming", label: "Theming" },
+  { href: "/themes", label: "Themes" },
 ]
 
 // Only titles, links and one-line descriptions go to the browser, not the whole registry.
