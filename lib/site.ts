@@ -9,7 +9,8 @@ export const siteConfig = {
 export function siteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  return "http://localhost:3000"
+  // Local dev: show the real install URL. To test your own unreleased registry, set NEXT_PUBLIC_SITE_URL=http://localhost:<port> in .env.local.
+  return "https://neon-coast-ui.vercel.app"
 }
 
 export const registryItemUrl = (name: string) => `${siteUrl()}/r/${name}.json`
