@@ -1,6 +1,6 @@
 # Neon Coast UI
 
-A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 69 web components + 8 game-HUD pieces.
+A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 72 web components + 19 game-HUD pieces.
 
 An original fan theme. Not affiliated with any game studio.
 
@@ -33,7 +33,7 @@ npx shadcn@latest add https://<your-site>/r/button.json   # in any shadcn projec
 
 | Path | What |
 | --- | --- |
-| `components/ui/*` | The 77 components (the source users install) |
+| `components/ui/*` | The 91 components (the source users install) |
 | `examples/*-demo.tsx` | Live demo on each component page; also shown as its code |
 | `lib/registry-data.json` | Component list: names, groups, deps, usage, props |
 | `scripts/build-registry.mjs` | Builds `public/r/*.json` (one item per component, `neon-coast` theme, `all`) |

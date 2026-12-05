@@ -308,7 +308,6 @@
       "slug": "pause-menu",
       "name": "Pause Menu",
       "group": "Overlays & feedback",
-      "isNew": true,
       "description": "A pause screen on top of Dialog: a big title and an option list you move through with the arrow keys.",
       "files": [
         "components/ui/pause-menu.tsx"
@@ -349,7 +348,6 @@
       "slug": "hud-toast",
       "name": "HUD Toast",
       "group": "Overlays & feedback",
-      "isNew": true,
       "description": "A notification card with a coloured icon tile, title, detail, action and dismiss.",
       "files": [
         "components/ui/hud-toast.tsx"
@@ -432,7 +430,6 @@
       "slug": "objective-banner",
       "name": "Objective Banner",
       "group": "Overlays & feedback",
-      "isNew": true,
       "description": "A full-width announcement for a finished goal, a level-up or a failure, in neon script.",
       "files": [
         "components/ui/objective-banner.tsx"
@@ -473,7 +470,6 @@
       "slug": "heat-meter",
       "name": "Heat Meter",
       "group": "Game HUD",
-      "isNew": true,
       "description": "A row of stars for a 0–max level: alert level, difficulty or rating.",
       "files": [
         "components/ui/heat-meter.tsx"
@@ -547,7 +543,6 @@
       "slug": "minimap-frame",
       "name": "Minimap Frame",
       "group": "Game HUD",
-      "isNew": true,
       "description": "A round or square map frame with a neon edge, an orbiting compass N and a player arrow.",
       "files": [
         "components/ui/minimap-frame.tsx"
@@ -588,7 +583,6 @@
       "slug": "money-counter",
       "name": "Money Counter",
       "group": "Game HUD",
-      "isNew": true,
       "description": "Cash that counts up to each new value and flashes the difference.",
       "files": [
         "components/ui/money-counter.tsx"
@@ -627,7 +621,6 @@
       "slug": "phone-panel",
       "name": "Phone Panel",
       "group": "Game HUD",
-      "isNew": true,
       "description": "An in-game phone with an app grid and chat bubbles.",
       "files": [
         "components/ui/phone-panel.tsx"
@@ -1925,8 +1918,7 @@
           "default": "true",
           "description": "PricingCardFeature: false shows a cross and strikes the text."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "stat-card",
@@ -1970,8 +1962,7 @@
           "default": "\"primary\"",
           "description": "Sparkline color."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "feature-card",
@@ -2006,8 +1997,7 @@
           "default": "asChild",
           "description": "Hover lift and pink glow."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "testimonial",
@@ -2033,8 +2023,7 @@
           "default": "—",
           "description": "TestimonialAuthor; initials are used when there is no image."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "timeline",
@@ -2054,8 +2043,7 @@
           "default": "\"done\"",
           "description": "TimelineItem: teal, glowing pink or hollow marker."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "stepper",
@@ -2093,8 +2081,7 @@
           "default": "—",
           "description": "Makes finished steps clickable."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "countdown",
@@ -2138,8 +2125,7 @@
           "default": "Days/Hrs/Min/Sec",
           "description": "Unit labels (translate here)."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "rating",
@@ -2183,8 +2169,7 @@
           "default": "\"default\"",
           "description": "Star size."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "tag-input",
@@ -2222,8 +2207,7 @@
           "default": "—",
           "description": "Reject tags, e.g. invalid emails. Duplicates are always ignored."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "file-dropzone",
@@ -2273,8 +2257,7 @@
           "default": "—",
           "description": "Text in the zone."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "notification-center",
@@ -2321,8 +2304,7 @@
           "default": "\"end\"",
           "description": "Panel alignment."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "marquee",
@@ -2372,8 +2354,7 @@
           "default": "\"2.5rem\"",
           "description": "Space between items."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "glitch-text",
@@ -2405,8 +2386,7 @@
           "default": "true",
           "description": "false keeps the split without the flicker."
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "slug": "hero-banner",
@@ -2439,6 +2419,563 @@
           "type": "—",
           "default": "—",
           "description": "Inside HeroBannerTitle, gets the sunset gradient."
+        }
+      ]
+    },
+    {
+      "slug": "speedometer",
+      "name": "Speedometer",
+      "group": "Game HUD",
+      "description": "Arc gauge with a sunset fill, ticks, a redline zone and a needle. For speed, RPM or any 0–max reading.",
+      "files": [
+        "components/ui/speedometer.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Speedometer } from \"@/components/ui/speedometer\"\n\n<Speedometer value={118} max={200} unit=\"MPH\" gear={4} />",
+      "props": [
+        {
+          "name": "value / max",
+          "type": "number",
+          "default": "— / 200",
+          "description": "Reading and top of the dial."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "\"MPH\"",
+          "description": "Label under the number."
+        },
+        {
+          "name": "redline",
+          "type": "number (0–1)",
+          "default": "0.85",
+          "description": "Where the red zone starts; 1 hides it."
+        },
+        {
+          "name": "ticks",
+          "type": "number",
+          "default": "10",
+          "description": "Numbered major ticks."
+        },
+        {
+          "name": "gear",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Small readout under the unit."
+        },
+        {
+          "name": "size",
+          "type": "number (px)",
+          "default": "220",
+          "description": "Diameter."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "weapon-wheel",
+      "name": "Weapon Wheel",
+      "group": "Game HUD",
+      "description": "Radial picker for weapons, emotes or quick actions. Click a slice or use the arrow keys.",
+      "files": [
+        "components/ui/weapon-wheel.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { WeaponWheel } from \"@/components/ui/weapon-wheel\"\n\n<WeaponWheel\n  items={[{ id: \"camera\", label: \"Camera\", icon: <CameraIcon />, detail: \"24 shots\" }, …]}\n  value={tool}\n  onValueChange={setTool}\n/>",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ id; label; icon?; detail?; disabled? }[]",
+          "default": "—",
+          "description": "Slices, clockwise from the top. 4–10 works best."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "first item",
+          "description": "Selected id."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id) => void",
+          "default": "—",
+          "description": "Called on select."
+        },
+        {
+          "name": "size",
+          "type": "number (px)",
+          "default": "320",
+          "description": "Diameter."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "radio-dial",
+      "name": "Radio Dial",
+      "group": "Game HUD",
+      "description": "Car-radio tuner: a frequency band with a glowing needle, station name, genre and what's playing.",
+      "files": [
+        "components/ui/radio-dial.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { RadioDial } from \"@/components/ui/radio-dial\"\n\n<RadioDial\n  stations={[{ id: \"wave\", name: \"Neon Wave\", frequency: 89.3, genre: \"Synthwave\", nowPlaying: \"Midnight Drive\" }]}\n  value={station}\n  onValueChange={setStation}\n/>",
+      "props": [
+        {
+          "name": "stations",
+          "type": "{ id; name; frequency; genre?; nowPlaying? }[]",
+          "default": "—",
+          "description": "Stations; sorted by frequency."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "lowest",
+          "description": "Current station id."
+        },
+        {
+          "name": "min / max",
+          "type": "number",
+          "default": "87.5 / 108",
+          "description": "Band range."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "mission-card",
+      "name": "Mission Card",
+      "group": "Game HUD",
+      "description": "Job or quest card with a status tag, reward, difficulty, time and an objectives checklist.",
+      "files": [
+        "components/ui/mission-card.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { MissionCard, MissionCardHeader, MissionCardMeta, MissionCardObjective, MissionCardObjectives, MissionCardStats, MissionCardTitle } from \"@/components/ui/mission-card\"\n\n<MissionCard status=\"active\">\n  <MissionCardHeader>\n    <MissionCardTitle>Marina Lights</MissionCardTitle>\n    <MissionCardMeta>From <strong>Rosa</strong> · Vice Beach</MissionCardMeta>\n  </MissionCardHeader>\n  <MissionCardStats reward=\"$12,500\" difficulty={3} time=\"18:00\" />\n  <MissionCardObjectives>\n    <MissionCardObjective done>Meet Rosa at the pier</MissionCardObjective>\n  </MissionCardObjectives>\n</MissionCard>",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"available\" | \"active\" | \"completed\" | \"failed\"",
+          "default": "\"available\"",
+          "description": "MissionCard: tag and border; active glows pink."
+        },
+        {
+          "name": "reward / difficulty / time",
+          "type": "ReactNode / number / ReactNode",
+          "default": "—",
+          "description": "MissionCardStats."
+        },
+        {
+          "name": "done / optional",
+          "type": "boolean",
+          "default": "false",
+          "description": "MissionCardObjective."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "ammo-counter",
+      "name": "Ammo Counter",
+      "group": "Game HUD",
+      "description": "Clip and reserve readout with a row of rounds. Turns red and pulses when the clip runs low.",
+      "files": [
+        "components/ui/ammo-counter.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { AmmoCounter } from \"@/components/ui/ammo-counter\"\n\n<AmmoCounter weapon=\"Flare gun\" clip={12} clipSize={30} reserve={48} />",
+      "props": [
+        {
+          "name": "clip / clipSize",
+          "type": "number",
+          "default": "—",
+          "description": "Rounds loaded and capacity."
+        },
+        {
+          "name": "reserve",
+          "type": "number",
+          "default": "—",
+          "description": "Spare rounds; Infinity shows ∞."
+        },
+        {
+          "name": "reloading",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows RELOADING."
+        },
+        {
+          "name": "lowAt",
+          "type": "number (0–1)",
+          "default": "0.25",
+          "description": "When the clip counts as low."
+        },
+        {
+          "name": "weapon / icon",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Label and picture."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "hit-marker",
+      "name": "Hit Marker",
+      "group": "Game HUD",
+      "description": "A crosshair X that flashes on each hit (red for the final one), plus a red damage vignette.",
+      "files": [
+        "components/ui/hit-marker.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { DamageVignette, HitMarker } from \"@/components/ui/hit-marker\"\n\n<HitMarker hitKey={hits} kind=\"hit\" />\n<DamageVignette intensity={1 - health / 100} hitKey={damageTaken} />",
+      "props": [
+        {
+          "name": "hitKey",
+          "type": "number | string",
+          "default": "—",
+          "description": "Change it to replay the flash."
+        },
+        {
+          "name": "kind",
+          "type": "\"hit\" | \"kill\"",
+          "default": "\"hit\"",
+          "description": "HitMarker: white, or larger and red."
+        },
+        {
+          "name": "intensity",
+          "type": "number (0–1)",
+          "default": "0",
+          "description": "DamageVignette: steady red edge, e.g. for low health."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "achievement-toast",
+      "name": "Achievement Toast",
+      "group": "Game HUD",
+      "description": "“Achievement unlocked” banner with a trophy tile, rarity colour, XP and optional progress. Works with Sonner.",
+      "files": [
+        "components/ui/achievement-toast.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { AchievementToast } from \"@/components/ui/achievement-toast\"\nimport { toast } from \"sonner\"\n\ntoast.custom(() => (\n  <AchievementToast title=\"Sunset Chaser\" points={50} rarity=\"legendary\" />\n))",
+      "props": [
+        {
+          "name": "title / description",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "What was earned."
+        },
+        {
+          "name": "rarity",
+          "type": "\"common\" | \"rare\" | \"epic\" | \"legendary\"",
+          "default": "\"common\"",
+          "description": "Teal, blue, violet or gold."
+        },
+        {
+          "name": "points",
+          "type": "number | string",
+          "default": "—",
+          "description": "50 shows “+50 XP”."
+        },
+        {
+          "name": "progress",
+          "type": "{ value; max }",
+          "default": "—",
+          "description": "Shows a bar instead of “unlocked”."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "loading-screen",
+      "name": "Loading Screen",
+      "group": "Game HUD",
+      "description": "Full-bleed loading screen with dusk art, rotating tips, a sunset progress bar and a spinner.",
+      "files": [
+        "components/ui/loading-screen.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { LoadingScreen } from \"@/components/ui/loading-screen\"\n\n<LoadingScreen fixed title=\"Vice Beach\" progress={progress} tips={tips} />",
+      "props": [
+        {
+          "name": "title / subtitle",
+          "type": "ReactNode",
+          "default": "\"Loading\" / —",
+          "description": "Big text bottom-left."
+        },
+        {
+          "name": "progress",
+          "type": "number (0–100)",
+          "default": "—",
+          "description": "Leave undefined for an endless bar."
+        },
+        {
+          "name": "tips",
+          "type": "ReactNode[]",
+          "default": "[]",
+          "description": "Rotated every tipInterval ms."
+        },
+        {
+          "name": "fixed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Cover the window instead of the parent."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "stat-sheet",
+      "name": "Stat Sheet",
+      "group": "Game HUD",
+      "description": "Character, vehicle or skill stats as slanted segmented bars, with boosts and penalties.",
+      "files": [
+        "components/ui/stat-sheet.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { StatSheet } from \"@/components/ui/stat-sheet\"\n\n<StatSheet title=\"Rosa\" stats={[{ label: \"Driving\", value: 90 }, { label: \"Stamina\", value: 60, delta: 20, tone: \"health\" }]} />",
+      "props": [
+        {
+          "name": "stats",
+          "type": "{ label; value; max?; display?; delta?; tone? }[]",
+          "default": "—",
+          "description": "delta shows a temporary boost (+) or penalty (−)."
+        },
+        {
+          "name": "segments",
+          "type": "number",
+          "default": "10",
+          "description": "Cells per bar."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Heading."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "dialogue-subtitles",
+      "name": "Dialogue Subtitles",
+      "group": "Game HUD",
+      "description": "Cutscene subtitles with a glowing speaker name, typewriter text and a continue hint.",
+      "files": [
+        "components/ui/dialogue-subtitles.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { DialogueSubtitles } from \"@/components/ui/dialogue-subtitles\"\n\n<DialogueSubtitles key={lineId} speaker=\"Rosa\" line=\"You’re late.\" continueHint=\"Space\" />",
+      "props": [
+        {
+          "name": "speaker / speakerColor",
+          "type": "ReactNode / CSS colour",
+          "default": "— / var(--primary)",
+          "description": "Who is talking."
+        },
+        {
+          "name": "line",
+          "type": "string",
+          "default": "—",
+          "description": "The text. Give a new key per line to restart typing."
+        },
+        {
+          "name": "typewriter / speed",
+          "type": "boolean / ms",
+          "default": "true / 28",
+          "description": "Letter-by-letter reveal; instant for reduced motion."
+        },
+        {
+          "name": "continueHint",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Key shown once the line finishes."
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "default": "—",
+          "description": "Called when the line is fully shown."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "inventory-grid",
+      "name": "Inventory Grid",
+      "group": "Game HUD",
+      "description": "Slot grid for inventories and loadouts with rarity edges, stack counts, equipped tags and a details panel.",
+      "files": [
+        "components/ui/inventory-grid.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { InventoryGrid } from \"@/components/ui/inventory-grid\"\n\n<InventoryGrid items={items} slots={10} columns={5} value={selected} onValueChange={setSelected} />",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ id; name; icon?; quantity?; rarity?; equipped?; description? }[]",
+          "default": "—",
+          "description": "Filled slots, in order."
+        },
+        {
+          "name": "slots / columns",
+          "type": "number",
+          "default": "full row / 5",
+          "description": "Grid size; extra slots are empty."
+        },
+        {
+          "name": "value / onValueChange",
+          "type": "string | null",
+          "default": "—",
+          "description": "Selected item; click again to clear."
+        },
+        {
+          "name": "showDetails",
+          "type": "boolean",
+          "default": "true",
+          "description": "Name and description under the grid."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "waypoint-pin",
+      "name": "Waypoint Pin",
+      "group": "Game HUD",
+      "description": "Glowing map marker with an icon, label and distance. Tones for waypoint, objective, friendly, shop and danger.",
+      "files": [
+        "components/ui/waypoint-pin.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "usage": "import { WaypointPin } from \"@/components/ui/waypoint-pin\"\n\n<WaypointPin className=\"absolute left-[40%] top-[30%]\" label=\"Marina\" distance=\"320 m\" pulse />",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"waypoint\" | \"objective\" | \"friendly\" | \"danger\" | \"shop\"",
+          "default": "\"waypoint\"",
+          "description": "Pink, gold, teal, red or green."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "default": "dot",
+          "description": "Inside the pin head."
+        },
+        {
+          "name": "label / distance",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Chip above the pin."
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "default": "false",
+          "description": "Ripple at the tip."
+        },
+        {
+          "name": "size",
+          "type": "number (px)",
+          "default": "36",
+          "description": "Pin width."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "cutscene-letterbox",
+      "name": "Cutscene Letterbox",
+      "group": "Game HUD",
+      "description": "Cinematic black bars that slide in over a scene, with a caption and a skip hint.",
+      "files": [
+        "components/ui/cutscene-letterbox.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { CutsceneLetterbox } from \"@/components/ui/cutscene-letterbox\"\n\n<CutsceneLetterbox active={playing} caption=\"Chapter 2\" skipHint=\"Hold Esc to skip\">\n  <video src=\"/intro.mp4\" />\n</CutsceneLetterbox>",
+      "props": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": "true",
+          "description": "Slide the bars in or out."
+        },
+        {
+          "name": "barSize",
+          "type": "CSS length",
+          "default": "\"12%\"",
+          "description": "Bar height."
+        },
+        {
+          "name": "caption / skipHint",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "Text in the bottom / top bar."
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "vitals",
+      "name": "Vitals",
+      "group": "Game HUD",
+      "description": "Health and armor as two glowing arcs around a portrait or number. Health turns red and pulses when low.",
+      "files": [
+        "components/ui/vitals.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "usage": "import { Vitals } from \"@/components/ui/vitals\"\n\n<Vitals health={72} armor={40}>\n  <img src=\"/rosa.png\" alt=\"\" />\n</Vitals>",
+      "props": [
+        {
+          "name": "health / armor",
+          "type": "number",
+          "default": "—",
+          "description": "Current values; armor is optional."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": "Full value."
+        },
+        {
+          "name": "lowAt",
+          "type": "number (0–1)",
+          "default": "0.25",
+          "description": "When health turns red."
+        },
+        {
+          "name": "size",
+          "type": "number (px)",
+          "default": "120",
+          "description": "Diameter."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "the health number",
+          "description": "Centre content, e.g. a portrait."
         }
       ],
       "isNew": true

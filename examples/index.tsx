@@ -80,6 +80,20 @@ import NotificationCenterDemo from "./notification-center-demo"
 import MarqueeDemo from "./marquee-demo"
 import GlitchTextDemo from "./glitch-text-demo"
 import HeroBannerDemo from "./hero-banner-demo"
+import SpeedometerDemo from "./speedometer-demo"
+import WeaponWheelDemo from "./weapon-wheel-demo"
+import RadioDialDemo from "./radio-dial-demo"
+import MissionCardDemo from "./mission-card-demo"
+import AmmoCounterDemo from "./ammo-counter-demo"
+import HitMarkerDemo from "./hit-marker-demo"
+import AchievementToastDemo from "./achievement-toast-demo"
+import LoadingScreenDemo from "./loading-screen-demo"
+import StatSheetDemo from "./stat-sheet-demo"
+import DialogueSubtitlesDemo from "./dialogue-subtitles-demo"
+import InventoryGridDemo from "./inventory-grid-demo"
+import WaypointPinDemo from "./waypoint-pin-demo"
+import CutsceneLetterboxDemo from "./cutscene-letterbox-demo"
+import VitalsDemo from "./vitals-demo"
 
 export const examples: Record<string, React.ComponentType> = {
   badge: BadgeDemo,
@@ -159,6 +173,20 @@ export const examples: Record<string, React.ComponentType> = {
   "marquee": MarqueeDemo,
   "glitch-text": GlitchTextDemo,
   "hero-banner": HeroBannerDemo,
+  "speedometer": SpeedometerDemo,
+  "weapon-wheel": WeaponWheelDemo,
+  "radio-dial": RadioDialDemo,
+  "mission-card": MissionCardDemo,
+  "ammo-counter": AmmoCounterDemo,
+  "hit-marker": HitMarkerDemo,
+  "achievement-toast": AchievementToastDemo,
+  "loading-screen": LoadingScreenDemo,
+  "stat-sheet": StatSheetDemo,
+  "dialogue-subtitles": DialogueSubtitlesDemo,
+  "inventory-grid": InventoryGridDemo,
+  "waypoint-pin": WaypointPinDemo,
+  "cutscene-letterbox": CutsceneLetterboxDemo,
+  "vitals": VitalsDemo,
 }
 
 export function Example({ slug }: { slug: string }) {
