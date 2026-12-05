@@ -57,11 +57,16 @@ npx tsc --noEmit -p . # type-check (do this after every change)
 
 ## Status (Dec 5, 2026)
 
-Done: full shadcn web set restyled · Neon Coast originals (Marketing group: pricing, feature, testimonial, countdown, marquee, glitch text, hero banner; plus stat card, timeline, stepper, rating, tag input, file dropzone, notification center) · 19 game-HUD components · docs site with ⌘K search · theme customiser at `/themes` · deployed on Vercel.
+Done: full shadcn web set restyled · Neon Coast originals (Marketing group: pricing, feature, testimonial, countdown, marquee, glitch text, hero banner; plus stat card, timeline, stepper, rating, tag input, file dropzone, notification center) · 19 game-HUD components · docs site with ⌘K search · theme customiser at `/themes` · deployed on Vercel at https://neon-coast-ui.vercel.app (old `neon-cost-ui` domain redirects; `NEXT_PUBLIC_SITE_URL` set) · Blocks: dashboard-01, settings-01, login-01, signup-01, landing-01, pricing-01, game-menu-01 at `/blocks`, install tested in a fresh Next 15 + shadcn app.
+
+Install gotchas (found in that test — keep the docs saying so):
+- The `neon-coast` theme only replaces shadcn init's colors/fonts when added **on its own**. Pulled in as a registryDependency, the CLI adds the extra vars but keeps existing `--background`, `--primary`, `--font-sans`…
+- The theme names the fonts but doesn't load them; users add the Google Fonts `@import` (or `next/font`). Documented on `/docs/installation`.
+- Don't run `yarn build` while `yarn dev` is up — both write `.next` and the dev server loses its CSS (404s).
 
 Open items:
-1. Vercel domain: add `neon-coast-ui.vercel.app` (Settings → Domains), redirect the old `neon-cost-ui` domain, and set `NEXT_PUBLIC_SITE_URL` so install commands show the right URL.
-2. **Blocks** — first batch landed (Dec 5, 2026): dashboard-01, settings-01, login-01, signup-01, landing-01, pricing-01, game-menu-01 at `/blocks`. Next: more variants (-02s), a per-block page with Props/notes if needed, test `npx shadcn add` of a block in a fresh app.
+1. ~~Vercel domain~~ — done.
+2. **Blocks** — next: more variants (-02s), a game HUD overlay block; maybe ship the font `@import` inside the theme item so it works without the manual step.
 3. Launch polish — OG images per page, changelog page, "copy as prompt" / "Open in v0", GitHub Actions build check.
 4. Ideas — accessibility pass with axe, motion toggle, Figma kit, showcase apps, MCP-friendly registry metadata.
 5. **Raise at the very end (Harsh asked):** short install names `npx shadcn add @neon-coast/<name>` — document the `components.json` `registries` entry `"@neon-coast": "https://<site>/r/{name}.json"`, switch docs commands, and submit to shadcn's registry directory (PR adding to `apps/v4/registry/directory.json` in shadcn-ui/ui, run `pnpm validate:registries`).

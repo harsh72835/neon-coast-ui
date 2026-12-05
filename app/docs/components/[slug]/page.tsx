@@ -46,7 +46,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       <H2 id="installation">Installation</H2>
       <div className="mt-4">
         <InstallTabs
-          cli={<CodeBlock lang="bash" code={`npx shadcn@latest add ${registryItemUrl(c.slug)}`} />}
+          cli={
+            <div className="grid gap-3">
+              <CodeBlock lang="bash" code={`npx shadcn@latest add ${registryItemUrl(c.slug)}`} />
+              <p className="text-sm text-muted-foreground">
+                First time? Add the theme on its own before this —{" "}
+                <a href="/docs/installation" className="text-primary underline-offset-4 hover:underline">see Installation</a>.
+              </p>
+            </div>
+          }
           manual={
             <Steps>
               {c.dependencies.length > 0 && (

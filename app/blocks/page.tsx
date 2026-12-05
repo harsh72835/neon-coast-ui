@@ -38,6 +38,10 @@ export default async function BlocksPage() {
           Blocks are complete pages built from Neon Coast components. Each one adds a route to your app plus the component behind it, and pulls in
           every component it uses. Swap the sample copy and wire up your data.
         </p>
+        <p className="text-sm text-muted-foreground">
+          New project? Add the theme on its own first, then load the fonts —{" "}
+          <a href="/docs/installation" className="text-primary underline-offset-4 hover:underline">see Installation</a>. Without it a block keeps your current colors.
+        </p>
         <nav aria-label="Block categories" className="flex flex-wrap gap-2 pt-2">
           {blockCategories.map((c) => (
             <a
