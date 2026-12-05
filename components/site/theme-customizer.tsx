@@ -323,7 +323,7 @@ export function ThemeCustomizer() {
                   <TabsTrigger value="jobs">Jobs</TabsTrigger>
                   <TabsTrigger value="crew">Crew</TabsTrigger>
                 </TabsList>
-                <TabsContent value="map" className="text-sm text-muted-foreground">Three jobs near Ocean Drive.</TabsContent>
+                <TabsContent value="map" className="text-sm text-muted-foreground">Three jobs near Seawall Road.</TabsContent>
                 <TabsContent value="jobs" className="text-sm text-muted-foreground">Marina Lights is in progress.</TabsContent>
                 <TabsContent value="crew" className="text-sm text-muted-foreground">Rosa and Dev are online.</TabsContent>
               </Tabs>

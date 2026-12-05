@@ -6,7 +6,7 @@ const KEYFRAMES = `@keyframes nc-glitch-a{0%,86%,100%{transform:translate(-2px,0
 
 /**
  * Display text with a pink/teal split and an occasional glitch flicker. Use once, for a
- * headline or a "WASTED"-style moment. Static for reduced motion. New component — not part of stock shadcn/ui.
+ * headline or a "GAME OVER"-style moment. Static for reduced motion. New component — not part of stock shadcn/ui.
  */
 function GlitchText({
   as: Tag = "span",

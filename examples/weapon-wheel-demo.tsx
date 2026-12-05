@@ -12,7 +12,7 @@ const items: WeaponWheelItem[] = [
   { id: "phone", label: "Phone", icon: ic("M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2") },
   { id: "flashlight", label: "Flashlight", detail: "Battery 80%", icon: ic("M8 2h8v5l-2 4v11h-4V11L8 7zM8 7h8") },
   { id: "map", label: "Map", icon: ic("M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15") },
-  { id: "radio", label: "Radio", detail: "Leonida FM", icon: ic("M4 9h16v11H4zM4 9l12-5M8 15h.01M14 13h3M14 16h3") },
+  { id: "radio", label: "Radio", detail: "Lagoon FM", icon: ic("M4 9h16v11H4zM4 9l12-5M8 15h.01M14 13h3M14 16h3") },
   { id: "binoculars", label: "Binoculars", icon: ic("M6 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 15h6M5 12l2-7h3l1 7M19 12l-2-7h-3l-1 7") },
   { id: "parachute", label: "Parachute", disabled: true, icon: ic("M3 11a9 9 0 0 1 18 0zM3 11l9 9 9-9M12 11v9") },
 ]

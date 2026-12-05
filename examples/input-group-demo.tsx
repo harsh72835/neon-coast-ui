@@ -6,7 +6,7 @@ export default function InputGroupDemo() {
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
         <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
-        <InputGroupInput placeholder="vice-city" />
+        <InputGroupInput placeholder="neon-coast" />
         <InputGroupAddon align="inline-end"><InputGroupText>.app</InputGroupText></InputGroupAddon>
       </InputGroup>
       <InputGroup>

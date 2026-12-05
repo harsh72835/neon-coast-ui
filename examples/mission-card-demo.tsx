@@ -16,7 +16,7 @@ export default function MissionCardDemo() {
       <MissionCard status="active">
         <MissionCardHeader>
           <MissionCardTitle>Marina Lights</MissionCardTitle>
-          <MissionCardMeta>From <strong>Rosa</strong> · Vice Beach</MissionCardMeta>
+          <MissionCardMeta>From <strong>Rosa</strong> · Tidewater Beach</MissionCardMeta>
         </MissionCardHeader>
         <MissionCardStats reward="$12,500" difficulty={3} time="18:00" />
         <MissionCardObjectives>
@@ -32,7 +32,7 @@ export default function MissionCardDemo() {
       <MissionCard status="completed">
         <MissionCardHeader>
           <MissionCardTitle>Night Delivery</MissionCardTitle>
-          <MissionCardMeta>From <strong>Dev</strong> · Port Gellhorn</MissionCardMeta>
+          <MissionCardMeta>From <strong>Dev</strong> · Port Saltmarsh</MissionCardMeta>
         </MissionCardHeader>
         <MissionCardStats reward="$4,200" difficulty={1} time="06:42" />
         <MissionCardObjectives>

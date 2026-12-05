@@ -3,7 +3,7 @@ import { Blockquote, H1, H2, InlineCode, Lead, List, NeonScript, P } from "@/com
 export default function TypographyDemo() {
   return (
     <article className="max-w-xl">
-      <NeonScript>Vice nights</NeonScript>
+      <NeonScript>Neon nights</NeonScript>
       <H1>Welcome to the coast</H1>
       <Lead>Components for apps that glow after dark.</Lead>
       <H2>Getting started</H2>

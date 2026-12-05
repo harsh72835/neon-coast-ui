@@ -46,7 +46,7 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-md">
             <div aria-hidden className="aspect-[2/1] w-full rounded-t-full bg-sunset [mask-image:linear-gradient(#000_0_50%,transparent_50%_54%,#000_54%_65%,transparent_65%_70%,#000_70%_79%,transparent_79%_86%,#000_86%_92%,transparent_92%)]" />
-            <p aria-hidden className="absolute -top-8 right-0 -rotate-6 font-script text-5xl text-primary neon-text">Vice nights</p>
+            <p aria-hidden className="absolute -top-8 right-0 -rotate-6 font-script text-5xl text-primary neon-text">Neon nights</p>
           </div>
         </div>
       </section>

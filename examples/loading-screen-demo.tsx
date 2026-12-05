@@ -7,7 +7,7 @@ import { LoadingScreen } from "@/components/ui/loading-screen"
 const tips = [
   "Hold Shift while driving to drift around corners.",
   "Radio stations change with the district you’re in.",
-  "Sunsets are best from the Ocean Drive pier.",
+  "Sunsets are best from the Seawall Road pier.",
 ]
 
 export default function LoadingScreenDemo() {
@@ -18,7 +18,7 @@ export default function LoadingScreenDemo() {
   }, [])
   return (
     <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-lg border-2 border-input">
-      <LoadingScreen title="Vice Beach" subtitle="Chapter 2 · Marina Lights" progress={p} tips={tips} tipInterval={4000} />
+      <LoadingScreen title="Tidewater Beach" subtitle="Chapter 2 · Marina Lights" progress={p} tips={tips} tipInterval={4000} />
     </div>
   )
 }

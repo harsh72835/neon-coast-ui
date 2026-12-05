@@ -1820,7 +1820,7 @@
         "input",
         "textarea"
       ],
-      "usage": "import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from \"@/components/ui/input-group\"\n\n<InputGroup>\n  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>\n  <InputGroupInput placeholder=\"vice-city\" />\n  <InputGroupAddon align=\"inline-end\"><InputGroupText>.app</InputGroupText></InputGroupAddon>\n</InputGroup>",
+      "usage": "import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from \"@/components/ui/input-group\"\n\n<InputGroup>\n  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>\n  <InputGroupInput placeholder=\"neon-coast\" />\n  <InputGroupAddon align=\"inline-end\"><InputGroupText>.app</InputGroupText></InputGroupAddon>\n</InputGroup>",
       "props": [
         {
           "name": "align",
@@ -1877,7 +1877,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [],
-      "usage": "import { Blockquote, H1, Lead, NeonScript, P } from \"@/components/ui/typography\"\n\n<H1>Welcome to the coast</H1>\n<Lead>Components for apps that glow.</Lead>\n<P>Body copy in Inter.</P>\n<NeonScript>Vice nights</NeonScript>",
+      "usage": "import { Blockquote, H1, Lead, NeonScript, P } from \"@/components/ui/typography\"\n\n<H1>Welcome to the coast</H1>\n<Lead>Components for apps that glow.</Lead>\n<P>Body copy in Inter.</P>\n<NeonScript>Neon nights</NeonScript>",
       "props": []
     },
     {
@@ -2366,7 +2366,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [],
-      "usage": "import { GlitchText } from \"@/components/ui/glitch-text\"\n\n<GlitchText as=\"h1\" text=\"Wasted\" className=\"text-8xl\" />",
+      "usage": "import { GlitchText } from \"@/components/ui/glitch-text\"\n\n<GlitchText as=\"h1\" text=\"Game over\" className=\"text-8xl\" />",
       "props": [
         {
           "name": "text",
@@ -2400,7 +2400,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "usage": "import { HeroBanner, HeroBannerActions, HeroBannerDescription, HeroBannerEyebrow, HeroBannerTitle } from \"@/components/ui/hero-banner\"\n\n<HeroBanner align=\"center\">\n  <HeroBannerEyebrow>New season</HeroBannerEyebrow>\n  <HeroBannerTitle>Welcome to <em>Vice nights</em></HeroBannerTitle>\n  <HeroBannerDescription>Ship a landing page that glows.</HeroBannerDescription>\n  <HeroBannerActions><Button variant=\"sunset\">Get started</Button></HeroBannerActions>\n</HeroBanner>",
+      "usage": "import { HeroBanner, HeroBannerActions, HeroBannerDescription, HeroBannerEyebrow, HeroBannerTitle } from \"@/components/ui/hero-banner\"\n\n<HeroBanner align=\"center\">\n  <HeroBannerEyebrow>New season</HeroBannerEyebrow>\n  <HeroBannerTitle>Welcome to <em>Neon nights</em></HeroBannerTitle>\n  <HeroBannerDescription>Ship a landing page that glows.</HeroBannerDescription>\n  <HeroBannerActions><Button variant=\"sunset\">Get started</Button></HeroBannerActions>\n</HeroBanner>",
       "props": [
         {
           "name": "backdrop",
@@ -2557,7 +2557,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "usage": "import { MissionCard, MissionCardHeader, MissionCardMeta, MissionCardObjective, MissionCardObjectives, MissionCardStats, MissionCardTitle } from \"@/components/ui/mission-card\"\n\n<MissionCard status=\"active\">\n  <MissionCardHeader>\n    <MissionCardTitle>Marina Lights</MissionCardTitle>\n    <MissionCardMeta>From <strong>Rosa</strong> · Vice Beach</MissionCardMeta>\n  </MissionCardHeader>\n  <MissionCardStats reward=\"$12,500\" difficulty={3} time=\"18:00\" />\n  <MissionCardObjectives>\n    <MissionCardObjective done>Meet Rosa at the pier</MissionCardObjective>\n  </MissionCardObjectives>\n</MissionCard>",
+      "usage": "import { MissionCard, MissionCardHeader, MissionCardMeta, MissionCardObjective, MissionCardObjectives, MissionCardStats, MissionCardTitle } from \"@/components/ui/mission-card\"\n\n<MissionCard status=\"active\">\n  <MissionCardHeader>\n    <MissionCardTitle>Marina Lights</MissionCardTitle>\n    <MissionCardMeta>From <strong>Rosa</strong> · Tidewater Beach</MissionCardMeta>\n  </MissionCardHeader>\n  <MissionCardStats reward=\"$12,500\" difficulty={3} time=\"18:00\" />\n  <MissionCardObjectives>\n    <MissionCardObjective done>Meet Rosa at the pier</MissionCardObjective>\n  </MissionCardObjectives>\n</MissionCard>",
       "props": [
         {
           "name": "status",
@@ -2709,7 +2709,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [],
-      "usage": "import { LoadingScreen } from \"@/components/ui/loading-screen\"\n\n<LoadingScreen fixed title=\"Vice Beach\" progress={progress} tips={tips} />",
+      "usage": "import { LoadingScreen } from \"@/components/ui/loading-screen\"\n\n<LoadingScreen fixed title=\"Tidewater Beach\" progress={progress} tips={tips} />",
       "props": [
         {
           "name": "title / subtitle",

@@ -6,7 +6,7 @@ export default function HeroBannerDemo() {
     <HeroBanner align="center" className="w-full rounded-lg border-2 border-input">
       <HeroBannerEyebrow>New season</HeroBannerEyebrow>
       <HeroBannerTitle className="sm:text-7xl">
-        Welcome to <em>Vice nights</em>
+        Welcome to <em>Neon nights</em>
       </HeroBannerTitle>
       <HeroBannerDescription>Ship a landing page that glows after dark, built from the components you already use.</HeroBannerDescription>
       <HeroBannerActions>

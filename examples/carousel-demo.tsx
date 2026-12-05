@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
-const slides = ["Ocean Drive", "Little Havana", "Port Gellhorn", "Keys"]
+const slides = ["Seawall Road", "Palm Quarter", "Port Saltmarsh", "Coral Reach"]
 
 export default function CarouselDemo() {
   return (

@@ -7,7 +7,7 @@ import { DialogueSubtitles } from "@/components/ui/dialogue-subtitles"
 
 const lines = [
   { speaker: "Rosa", color: "var(--primary)", text: "You’re late. The yacht leaves the marina at sunset." },
-  { speaker: "Dev", color: "var(--secondary)", text: "Traffic on Ocean Drive. Relax — we’ve got twenty minutes." },
+  { speaker: "Dev", color: "var(--secondary)", text: "Traffic on Seawall Road. Relax — we’ve got twenty minutes." },
   { speaker: "Rosa", color: "var(--primary)", text: "Then drive like you mean it." },
 ]
 

@@ -1,7 +1,7 @@
 import { Marquee } from "@/components/ui/marquee"
 
-const brands = ["Palmline", "Night Shift", "Vice Labs", "Ocean Drive", "Keys Co.", "Gellhorn", "Leonida FM"]
-const news = ["Heat level dropping in Little Havana", "Marina stocks up 12%", "Storm warning for the Keys", "New job board posted downtown"]
+const brands = ["Palmline", "Night Shift", "Afterglow Labs", "Seawall Road", "Coral & Co.", "Saltmarsh", "Lagoon FM"]
+const news = ["Heat level dropping in Palm Quarter", "Marina stocks up 12%", "Storm warning for Coral Reach", "New job board posted downtown"]
 
 export default function MarqueeDemo() {
   return (
