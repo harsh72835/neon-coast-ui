@@ -12,8 +12,10 @@ A neon-sunset theme and game-HUD component library for **shadcn/ui**, with a sha
 yarn dev              # builds the registry into public/r, then next dev
 yarn build            # registry + next build (what Vercel runs)
 yarn registry:build   # only regenerate public/r/*.json
-npx tsc --noEmit -p . # type-check (do this after every change)
+yarn typecheck        # tsc --noEmit (do this after every change)
 ```
+
+CI: `.github/workflows/ci.yml` runs on push to main and on PRs: `yarn install --frozen-lockfile`, registry build + check every item file exists, `yarn typecheck`, `next build`. Keep yarn.lock in sync or install fails.
 
 `public/r` is generated and git-ignored. If `.next/types` complains about a new route, rerun `yarn dev`/`yarn build`.
 
@@ -47,7 +49,7 @@ npx tsc --noEmit -p . # type-check (do this after every change)
 1. `components/ui/<slug>.tsx`
 2. `examples/<slug>-demo.tsx` + entry in `examples/index.tsx`
 3. Entry in `lib/registry-data.json` (set `isNew: true`; clear older `isNew` flags when a new batch lands)
-4. `npx tsc --noEmit -p .`, then check the page in both themes with `yarn dev`
+4. `yarn typecheck`, then check the page in both themes with `yarn dev`
 5. If the count changes, update the numbers in `README.md`
 
 ## Other places this project lives
@@ -57,16 +59,16 @@ npx tsc --noEmit -p . # type-check (do this after every change)
 
 ## Status (Dec 5, 2026)
 
-Done: full shadcn web set restyled · Neon Coast originals (Marketing group: pricing, feature, testimonial, countdown, marquee, glitch text, hero banner; plus stat card, timeline, stepper, rating, tag input, file dropzone, notification center) · 19 game-HUD components · docs site with ⌘K search · theme customiser at `/themes` · deployed on Vercel at https://neon-coast-ui.vercel.app (old `neon-cost-ui` domain redirects; `NEXT_PUBLIC_SITE_URL` set) · Blocks: dashboard-01, settings-01, login-01, signup-01, landing-01, pricing-01, game-menu-01 at `/blocks`, install tested in a fresh Next 15 + shadcn app.
+Done: full shadcn web set restyled · Neon Coast originals (Marketing group: pricing, feature, testimonial, countdown, marquee, glitch text, hero banner; plus stat card, timeline, stepper, rating, tag input, file dropzone, notification center) · 19 game-HUD components · docs site with ⌘K search · theme customiser at `/themes` · deployed on Vercel at https://neon-coast-ui.vercel.app (old `neon-cost-ui` domain redirects; `NEXT_PUBLIC_SITE_URL` set) · Blocks: dashboard-01/02, settings-01, login-01/02, signup-01, landing-01, pricing-01, game-menu-01, hud-01 at `/blocks`, install tested in a fresh Next 15 + shadcn app.
 
 Install gotchas (found in that test — keep the docs saying so):
 - The `neon-coast` theme only replaces shadcn init's colors/fonts when added **on its own**. Pulled in as a registryDependency, the CLI adds the extra vars but keeps existing `--background`, `--primary`, `--font-sans`…
-- The theme names the fonts but doesn't load them; users add the Google Fonts `@import` (or `next/font`). Documented on `/docs/installation`.
+- Fonts ship with the theme item as `@fontsource/*` deps + `@import "@fontsource/…/<weight>.css"` css keys (shadcn CLI writes them into the user's globals.css). Tested Dec 6, 2026: all four load self-hosted. Family names must match the `--font-*` vars.
 - Don't run `yarn build` while `yarn dev` is up — both write `.next` and the dev server loses its CSS (404s).
 
 Open items:
 1. ~~Vercel domain~~ — done.
-2. **Blocks** — next: more variants (-02s), a game HUD overlay block; maybe ship the font `@import` inside the theme item so it works without the manual step.
-3. Launch polish — OG images per page, changelog page, "copy as prompt" / "Open in v0", GitHub Actions build check.
+2. **Blocks** — done Dec 7: dashboard-02, login-02, hud-01. Next ideas: landing-02, pricing-02, settings-02, a garage/inventory block.
+3. Launch polish — OG images per page, changelog page, "copy as prompt" / "Open in v0".
 4. Ideas — accessibility pass with axe, motion toggle, Figma kit, showcase apps, MCP-friendly registry metadata.
 5. **Raise at the very end (Harsh asked):** short install names `npx shadcn add @neon-coast/<name>` — document the `components.json` `registries` entry `"@neon-coast": "https://<site>/r/{name}.json"`, switch docs commands, and submit to shadcn's registry directory (PR adding to `apps/v4/registry/directory.json` in shadcn-ui/ui, run `pnpm validate:registries`).

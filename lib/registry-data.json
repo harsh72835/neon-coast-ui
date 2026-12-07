@@ -3000,6 +3000,20 @@
       ],
       "dependencies": [
         "recharts"
+      ]
+    },
+    {
+      "slug": "dashboard-02",
+      "name": "Operations dashboard",
+      "category": "Application",
+      "description": "A top-nav dashboard: KPI tiles with a date range, jobs by district in stacked bars, live jobs, crew availability and an activity timeline.",
+      "route": "app/dashboard/page.tsx",
+      "files": [
+        "blocks/dashboard-02/page.tsx",
+        "components/blocks/dashboard-02.tsx"
+      ],
+      "dependencies": [
+        "recharts"
       ],
       "isNew": true
     },
@@ -3013,8 +3027,7 @@
         "blocks/settings-01/page.tsx",
         "components/blocks/settings-01.tsx"
       ],
-      "dependencies": [],
-      "isNew": true
+      "dependencies": []
     },
     {
       "slug": "login-01",
@@ -3025,6 +3038,18 @@
       "files": [
         "blocks/login-01/page.tsx",
         "components/blocks/login-01.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "slug": "login-02",
+      "name": "Passwordless sign-in",
+      "category": "Authentication",
+      "description": "A centred sign-in card with passkey and SSO buttons, then an email one-time code step with resend countdown.",
+      "route": "app/login/page.tsx",
+      "files": [
+        "blocks/login-02/page.tsx",
+        "components/blocks/login-02.tsx"
       ],
       "dependencies": [],
       "isNew": true
@@ -3039,8 +3064,7 @@
         "blocks/signup-01/page.tsx",
         "components/blocks/signup-01.tsx"
       ],
-      "dependencies": [],
-      "isNew": true
+      "dependencies": []
     },
     {
       "slug": "landing-01",
@@ -3052,8 +3076,7 @@
         "blocks/landing-01/page.tsx",
         "components/blocks/landing-01.tsx"
       ],
-      "dependencies": [],
-      "isNew": true
+      "dependencies": []
     },
     {
       "slug": "pricing-01",
@@ -3065,8 +3088,7 @@
         "blocks/pricing-01/page.tsx",
         "components/blocks/pricing-01.tsx"
       ],
-      "dependencies": [],
-      "isNew": true
+      "dependencies": []
     },
     {
       "slug": "game-menu-01",
@@ -3077,6 +3099,18 @@
       "files": [
         "blocks/game-menu-01/page.tsx",
         "components/blocks/game-menu-01.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "slug": "hud-01",
+      "name": "Game HUD overlay",
+      "category": "Game",
+      "description": "An in-game HUD: vitals, minimap, cash and heat, ammo, a world waypoint, crosshair hits, radio subtitles, a weapon wheel and a pause menu.",
+      "route": "app/play/page.tsx",
+      "files": [
+        "blocks/hud-01/page.tsx",
+        "components/blocks/hud-01.tsx"
       ],
       "dependencies": [],
       "isNew": true

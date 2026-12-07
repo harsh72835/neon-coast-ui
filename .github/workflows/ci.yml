@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Registry, types, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SITE_URL: https://neon-coast-ui.vercel.app
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install
+        run: yarn install --frozen-lockfile
+
+      - name: Build registry
+        run: yarn registry:build
+
+      - name: Check registry output
+        run: |
+          for f in all registry neon-coast; do
+            test -s "public/r/$f.json" || { echo "missing public/r/$f.json"; exit 1; }
+          done
+          node -e '
+            const r = require("./public/r/registry.json")
+            const fs = require("fs")
+            const missing = r.items.filter((i) => !fs.existsSync(`public/r/${i.name}.json`))
+            if (missing.length) { console.error("missing items:", missing.map((i) => i.name)); process.exit(1) }
+            console.log(`${r.items.length} registry items OK`)
+          '
+
+      - name: Type-check
+        run: yarn typecheck
+
+      - name: Next build
+        run: yarn next build

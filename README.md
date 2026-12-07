@@ -1,6 +1,8 @@
 # Neon Coast UI
 
-A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 72 web components + 19 game-HUD pieces, plus 7 blocks (whole pages).
+[![CI](https://github.com/harsh72835/neon-cost-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/harsh72835/neon-cost-ui/actions/workflows/ci.yml)
+
+A neon-sunset theme and game-HUD components for [shadcn/ui](https://ui.shadcn.com), with a docs site and an installable shadcn registry. 72 web components + 19 game-HUD pieces, plus 10 blocks (whole pages).
 
 An original fan theme. Not affiliated with any game studio.
 

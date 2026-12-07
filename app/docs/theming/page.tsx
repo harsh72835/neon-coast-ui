@@ -51,6 +51,10 @@ export default async function ThemingPage() {
         ))}
       </ul>
       <H2 id="fonts">Fonts</H2>
+      <p className="mt-4 text-muted-foreground">
+        All four are open-licensed and ship with the theme as self-hosted <code className="font-mono text-foreground">@fontsource</code> packages, so they load from your
+        own app with no third-party request.
+      </p>
       <div className="mt-6 grid gap-3 rounded-lg border-2 border-border bg-card p-6">
         <p className="font-display text-5xl uppercase">Bebas Neue — display</p>
         <p className="text-lg">Inter — body text and UI</p>

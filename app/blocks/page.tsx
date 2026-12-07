@@ -9,7 +9,7 @@ import { readSource } from "@/lib/source"
 
 export const metadata: Metadata = {
   title: "Blocks",
-  description: "Whole pages built from Neon Coast components — dashboard, auth, landing, pricing, settings and a game menu. Install one with a single command.",
+  description: "Whole pages built from Neon Coast components — dashboards, auth, landing, pricing, settings, a game menu and an in-game HUD. Install one with a single command.",
 }
 
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
@@ -36,10 +36,11 @@ export default async function BlocksPage() {
         <h1 className="font-display text-6xl uppercase leading-[0.9] tracking-[0.02em] sm:text-7xl">Whole pages, one command</h1>
         <p className="text-lg text-muted-foreground">
           Blocks are complete pages built from Neon Coast components. Each one adds a route to your app plus the component behind it, and pulls in
-          every component it uses. Swap the sample copy and wire up your data.
+          every component it uses. Swap the sample copy and wire up your data. Variants of the same page (login-01, login-02) install to the same
+          route, so the CLI asks before overwriting.
         </p>
         <p className="text-sm text-muted-foreground">
-          New project? Add the theme on its own first, then load the fonts —{" "}
+          New project? Add the theme on its own first —{" "}
           <a href="/docs/installation" className="text-primary underline-offset-4 hover:underline">see Installation</a>. Without it a block keeps your current colors.
         </p>
         <nav aria-label="Block categories" className="flex flex-wrap gap-2 pt-2">

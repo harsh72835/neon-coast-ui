@@ -41,8 +41,23 @@ const allTheme = vars(themeBody.replace(/@keyframes[\s\S]*?\n  \}/g, ""))
 const STANDARD = /^(color-(background|foreground|card|card-foreground|popover|popover-foreground|primary|primary-foreground|secondary|secondary-foreground|muted|muted-foreground|accent|accent-foreground|destructive|border|input|ring)|radius-(sm|md|lg|xl))$/
 const theme = Object.fromEntries(Object.entries(allTheme).filter(([k]) => !STANDARD.test(k)))
 
+// Self-hosted fonts (open licenses) so an install looks right without a manual Google Fonts step.
+// Family names match --font-display / --font-sans / --font-mono / --font-script in globals.css.
+const FONT_PACKAGES = ["@fontsource/bebas-neue", "@fontsource/inter", "@fontsource/jetbrains-mono", "@fontsource/yellowtail"]
+const FONT_IMPORTS = [
+  "@fontsource/bebas-neue/400.css",
+  "@fontsource/inter/400.css",
+  "@fontsource/inter/500.css",
+  "@fontsource/inter/600.css",
+  "@fontsource/inter/700.css",
+  "@fontsource/jetbrains-mono/500.css",
+  "@fontsource/jetbrains-mono/700.css",
+  "@fontsource/yellowtail/400.css",
+]
+
 function utilities() {
   const out = {}
+  for (const f of FONT_IMPORTS) out[`@import "${f}"`] = {}
   for (const m of css.matchAll(/@utility ([\w-]+) \{([\s\S]*?)\n\}/g)) {
     const decls = {}
     // split declarations on ; at depth 0 (values contain commas and parens)
@@ -73,7 +88,7 @@ const themeItem = {
   type: "registry:style",
   title: "Neon Coast theme",
   description: "Colors (Day + Night), fonts, glows and the sunset utilities. Installed automatically with any component.",
-  dependencies: ["tw-animate-css"],
+  dependencies: ["tw-animate-css", ...FONT_PACKAGES],
   registryDependencies: ["utils"],
   cssVars: { theme, light, dark },
   css: utilities(),
