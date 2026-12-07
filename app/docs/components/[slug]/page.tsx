@@ -9,7 +9,7 @@ import { Pager } from "@/components/docs/pager"
 import { Step, Steps } from "@/components/docs/steps"
 import { Badge } from "@/components/ui/badge"
 import { components, getComponent } from "@/lib/docs"
-import { registryItemUrl } from "@/lib/site"
+import { registryItemUrl, social } from "@/lib/site"
 import { readSource } from "@/lib/source"
 
 export const dynamicParams = false
@@ -20,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getComponent((await params).slug)
-  return c ? { title: c.name, description: c.description } : {}
+  return c ? { title: c.name, description: c.description, ...social(c.name, c.description) } : {}
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {

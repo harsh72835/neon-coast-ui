@@ -58,6 +58,9 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",

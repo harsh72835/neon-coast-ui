@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 
 import { ThemeCustomizer } from "@/components/site/theme-customizer"
+import { social } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Theme customiser",
   description: "Pick your own Neon Coast colours, preview every component in Night and Day, and copy the CSS.",
+  ...social("Theme customiser", "Pick your own Neon Coast colours, preview every component in Night and Day, and copy the CSS."),
 }
 
 export default function ThemesPage() {

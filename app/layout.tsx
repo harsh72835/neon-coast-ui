@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${siteConfig.name} — neon-sunset components for shadcn/ui`, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
-  openGraph: { title: siteConfig.name, description: siteConfig.description, type: "website" },
+  openGraph: { title: siteConfig.name, description: siteConfig.description, siteName: siteConfig.name, type: "website" },
+  twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.description },
 }
 
 export const viewport: Viewport = {

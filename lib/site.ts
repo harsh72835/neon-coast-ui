@@ -13,4 +13,13 @@ export function siteUrl() {
   return "https://neon-coast-ui.vercel.app"
 }
 
+/** Title + description for social cards (Open Graph and X), so shared links show the page, not just the site name. */
+export function social(title: string, description: string = siteConfig.description) {
+  const full = `${title} · ${siteConfig.name}`
+  return {
+    openGraph: { title: full, description, siteName: siteConfig.name, type: "website" as const },
+    twitter: { card: "summary_large_image" as const, title: full, description },
+  }
+}
+
 export const registryItemUrl = (name: string) => `${siteUrl()}/r/${name}.json`

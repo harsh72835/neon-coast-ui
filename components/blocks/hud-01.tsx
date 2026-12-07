@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { AmmoCounter } from "@/components/ui/ammo-counter"
+import { Button } from "@/components/ui/button"
 import { DialogueSubtitles } from "@/components/ui/dialogue-subtitles"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { HeatMeter } from "@/components/ui/heat-meter"
@@ -18,8 +19,9 @@ import { WeaponWheel } from "@/components/ui/weapon-wheel"
 
 /**
  * Block: an in-game HUD overlay — vitals, minimap, cash, heat, ammo, a world waypoint, crosshair,
- * radio subtitles, a weapon wheel (Q) and a pause menu (Esc). Click the scene or press F to fire, R to reload,
- * Space for the next radio line. The scene and its state are sample data: drive the same components from your game loop.
+ * radio subtitles, a weapon wheel (Q) and a pause menu (Esc). WASD / arrow keys walk and turn, click the scene or press F
+ * to fire, R to reload, Space for the next radio line. The scene, movement and state are a fake demo loop: drive the same
+ * components from your real game instead.
  * Neon Coast block.
  */
 
@@ -46,6 +48,11 @@ const RADIO = [
 ]
 
 const KILLS_TO_CLEAR = 3
+const START_DISTANCE = 320
+const MARINA_BEARING = 35 // degrees; facing this way walks straight at the marina
+
+/** Signed difference between the player's heading and the marina, −180…180. */
+const offBearing = (heading: number) => ((heading - MARINA_BEARING + 540) % 360) - 180
 
 type State = {
   weapon: WeaponId
@@ -61,7 +68,10 @@ type State = {
   armor: number
   line: number
   cleared: boolean
-  banner: boolean
+  distance: number
+  heading: number
+  passed: boolean
+  banner: null | "cleared" | "blocked"
   log: string
 }
 
@@ -72,6 +82,9 @@ type Action =
   | { type: "weapon"; id: WeaponId }
   | { type: "next-line" }
   | { type: "hide-banner" }
+  | { type: "move"; dir: 1 | -1 }
+  | { type: "turn"; deg: number }
+  | { type: "restart" }
 
 const initial: State = {
   weapon: "flare",
@@ -87,7 +100,10 @@ const initial: State = {
   armor: 40,
   line: 0,
   cleared: false,
-  banner: false,
+  distance: START_DISTANCE,
+  heading: MARINA_BEARING,
+  passed: false,
+  banner: null,
   log: "",
 }
 
@@ -120,7 +136,7 @@ function reducer(s: State, a: Action): State {
         armor,
         health,
         cleared,
-        banner: s.banner || (cleared && !s.cleared),
+        banner: cleared && !s.cleared ? "cleared" : s.banner,
         log: kill ? "Target down. +$250" : hit ? "Hit" : tookHit ? "You took a hit" : "Missed",
       }
     }
@@ -142,7 +158,20 @@ function reducer(s: State, a: Action): State {
     case "next-line":
       return { ...s, line: s.line + 1 }
     case "hide-banner":
-      return { ...s, banner: false }
+      return { ...s, banner: null }
+    case "move": {
+      if (s.passed) return s
+      // Progress depends on how squarely you face the marina; walking away adds distance.
+      const step = Math.round(12 * Math.cos((offBearing(s.heading) * Math.PI) / 180)) * a.dir
+      const distance = Math.max(0, Math.min(600, s.distance - step))
+      if (distance > 0) return { ...s, distance }
+      if (!s.cleared) return { ...s, distance: 12, banner: "blocked", log: "Clear the boathouse first" }
+      return { ...s, distance: 0, passed: true, banner: null, money: s.money + 5000, log: "Mission passed. +$5,000" }
+    }
+    case "turn":
+      return s.passed ? s : { ...s, heading: (s.heading + a.deg + 360) % 360 }
+    case "restart":
+      return { ...initial, log: "Mission restarted" }
   }
 }
 
@@ -153,6 +182,11 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
   const weapon = WEAPONS.find((w) => w.id === s.weapon)!
   const ammo = s.ammo[s.weapon]
   const radio = RADIO[s.line]
+  // Fake camera: the pier slides sideways as you turn and grows as you get closer.
+  const off = offBearing(s.heading)
+  const scale = Math.max(0.5, 1 + ((START_DISTANCE - s.distance) / START_DISTANCE) * 0.5)
+  const pierBox: React.CSSProperties = { left: `calc(50% - ${off * 1.2}%)`, transform: `scale(${scale})`, transformOrigin: "left bottom" }
+  const pierBoxCls = "absolute bottom-[27%] aspect-[300/70] w-[34%] transition-[left,transform] duration-200 ease-out motion-reduce:transition-none"
 
   React.useEffect(() => {
     if (!s.reloading) return
@@ -174,7 +208,11 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
       // Keys from inside a menu belong to that menu, even after it closes on this same keypress.
       if (t?.closest("input, textarea, select, [contenteditable=true], [role=dialog], [role=alertdialog]")) return
       const k = e.key.toLowerCase()
-      if (k === "f") dispatch({ type: "fire" })
+      if (k === "w" || k === "arrowup") dispatch({ type: "move", dir: 1 })
+      else if (k === "s" || k === "arrowdown") dispatch({ type: "move", dir: -1 })
+      else if (k === "a" || k === "arrowleft") dispatch({ type: "turn", deg: -10 })
+      else if (k === "d" || k === "arrowright") dispatch({ type: "turn", deg: 10 })
+      else if (k === "f") dispatch({ type: "fire" })
       else if (k === "r") dispatch({ type: "reload" })
       else if (k === "q") setWheelOpen(true)
       else if (k === "escape") setPaused(true)
@@ -182,6 +220,7 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
         e.preventDefault()
         dispatch({ type: "next-line" })
       } else return
+      if (k.startsWith("arrow")) e.preventDefault()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
@@ -204,7 +243,27 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
         <div
           className="absolute inset-x-0 bottom-0 h-[38%] opacity-40 [background-image:linear-gradient(var(--sunset-pink)_1px,transparent_1px),linear-gradient(90deg,var(--sunset-pink)_1px,transparent_1px)] [background-size:64px_32px] [transform-origin:bottom] [transform:perspective(320px)_rotateX(55deg)]"
         />
-        <div className="absolute bottom-[34%] left-[54%] h-2 w-[22%] rounded-sm bg-background/90 shadow-glow-secondary" />
+        {/* The marina pier: deck on posts, two lamps, a moored boat, lamp reflections on the water. */}
+        <svg viewBox="0 0 300 70" className={`${pierBoxCls} overflow-visible`} style={pierBox}>
+          <g fill="var(--background)">
+            <rect x="0" y="34" width="300" height="5" />
+            {[8, 46, 84, 122, 160, 198, 236, 274].map((x) => (
+              <rect key={x} x={x} y="39" width="4" height="13" />
+            ))}
+            <rect x="70" y="12" width="2.5" height="22" />
+            <rect x="200" y="12" width="2.5" height="22" />
+            <path d="M226 33 L232 24 H292 L298 18 L300 33 Z" />
+            <rect x="250" y="14" width="22" height="10" rx="1" />
+          </g>
+          <g fill="var(--accent)" style={{ filter: "drop-shadow(0 0 4px var(--accent)) drop-shadow(0 0 10px var(--accent))" }}>
+            <circle cx="71.25" cy="11" r="3" />
+            <circle cx="201.25" cy="11" r="3" />
+          </g>
+          <g stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" opacity=".45">
+            <path d="M64 56h14M67 61h8M69 66h4" />
+            <path d="M194 56h14M197 61h8M199 66h4" />
+          </g>
+        </svg>
       </div>
 
       {/* Click the scene to fire (F does the same from the keyboard). */}
@@ -212,7 +271,12 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
 
       <DamageVignette intensity={Math.max(0, 0.5 - s.health / 100)} hitKey={s.armor + s.health} />
 
-      <WaypointPin className="pointer-events-none absolute left-[62%] top-[44%] -translate-x-1/2 -translate-y-full" tone={s.cleared ? "objective" : "waypoint"} label="Marina" distance={s.cleared ? "40 m" : "320 m"} pulse />
+      {/* Same box as the pier, so the pin stays on the deck; counter-scaled to keep its size. */}
+      <div className={`pointer-events-none ${pierBoxCls}`} style={pierBox}>
+        <div className="absolute left-[42%] top-[48%]" style={{ transform: `translate(-50%, -100%) scale(${1 / scale})`, transformOrigin: "bottom center" }}>
+          <WaypointPin tone={s.cleared ? "objective" : "waypoint"} label="Marina" distance={`${s.distance} m`} pulse={!s.passed} />
+        </div>
+      </div>
 
       <HitMarker className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" hitKey={s.hits || undefined} kind={s.lastKind} />
 
@@ -220,7 +284,11 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
 
       {/* Top left: mission tracker */}
       <section aria-label="Mission" className="pointer-events-none absolute left-4 right-4 top-4 sm:left-6 sm:right-auto sm:w-[300px] rounded-lg border-l-4 border-primary bg-background/70 p-3 backdrop-blur sm:top-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary">Mission</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary">Mission</p>
+          {/* Demo marker: delete once real game state drives the HUD. */}
+          <p className="rounded border border-accent/60 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">Demo · sample data</p>
+        </div>
         <h2 className="font-display text-2xl uppercase leading-none tracking-[0.04em]">Marina Lights</h2>
         <ul className="mt-2 grid gap-1 text-sm">
           <li className="flex gap-2 text-muted-foreground line-through">
@@ -231,8 +299,10 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
             Clear the boathouse <span className="ml-auto font-mono tabular-nums text-muted-foreground">{Math.min(s.kills, KILLS_TO_CLEAR)}/{KILLS_TO_CLEAR}</span>
             <span className="sr-only">{s.cleared ? "(done)" : ""}</span>
           </li>
-          <li className="flex gap-2">
-            <span aria-hidden className="text-primary">›</span> Reach the marina
+          <li className={s.passed ? "flex gap-2 text-muted-foreground line-through" : "flex gap-2"}>
+            <span aria-hidden className={s.passed ? "text-secondary" : "text-primary"}>{s.passed ? "✓" : "›"}</span>
+            Reach the marina <span className="ml-auto font-mono tabular-nums text-muted-foreground">{s.distance} m</span>
+            <span className="sr-only">{s.passed ? "(done)" : ""}</span>
           </li>
         </ul>
       </section>
@@ -245,13 +315,24 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
 
       {/* Key hints */}
       <ul aria-label="Controls" className="pointer-events-none absolute left-1/2 top-4 hidden -translate-x-1/2 items-center gap-3 rounded-md bg-background/60 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur lg:flex">
-        {[["F", "Fire"], ["R", "Reload"], ["Q", "Weapons"], ["Space", "Radio"], ["Esc", "Pause"]].map(([k, l]) => (
+        {[["WASD", "Move"], ["F", "Fire"], ["R", "Reload"], ["Q", "Weapons"], ["Space", "Radio"], ["Esc", "Pause"]].map(([k, l]) => (
           <li key={k} className="flex items-center gap-1.5"><Kbd>{k}</Kbd>{l}</li>
         ))}
       </ul>
 
-      {s.banner && (
+      {s.banner === "cleared" && (
         <ObjectiveBanner className="pointer-events-none absolute inset-x-0 top-[32%]" title="Coast is clear" subtitle="Boathouse cleared" reward="+$1,500" />
+      )}
+      {s.banner === "blocked" && (
+        <ObjectiveBanner className="pointer-events-none absolute inset-x-0 top-[32%]" tone="info" title="Not yet" subtitle="Clear the boathouse first" />
+      )}
+      {s.passed && (
+        <div className="absolute inset-x-0 top-[28%] grid justify-items-center gap-4">
+          <ObjectiveBanner title="Mission passed" subtitle="Marina Lights" reward="+$5,000" />
+          <Button variant="sunset" size="lg" onClick={() => dispatch({ type: "restart" })}>
+            Play again
+          </Button>
+        </div>
       )}
 
       {/* Bottom centre: radio subtitles */}
@@ -268,14 +349,17 @@ export function Hud01({ onQuit }: { onQuit?: () => void }) {
 
       {/* Bottom left: minimap and vitals */}
       <div className="pointer-events-none absolute bottom-4 left-4 flex items-end gap-3 sm:bottom-6 sm:left-6">
-        <MinimapFrame heading={35} className="hidden sm:block">
+        <MinimapFrame heading={s.heading} className="hidden sm:block">
           <svg aria-hidden viewBox="0 0 100 100" className="size-full">
             <rect width="100" height="100" fill="var(--background)" />
-            <path d="M0 62h100M38 0v100M70 30v70M0 20h70" stroke="var(--border)" strokeWidth="5" />
-            <path d="M52 100V0" stroke="var(--secondary)" strokeOpacity=".35" strokeWidth="12" />
-            <path d="M50 50 L50 62 L70 62 L70 30" fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeDasharray="4 3" />
-            <circle cx="70" cy="30" r="4" fill="var(--primary)" />
-            <circle cx="30" cy="70" r="3" fill="var(--destructive)" />
+            {/* The map turns under the player; the marina sits ahead when you face it. */}
+            <g transform={`rotate(${-off} 50 50)`}>
+              <path d="M-30 62h160M38 -30v160M70 30v100M-30 20h100" stroke="var(--border)" strokeWidth="5" />
+              <path d="M54 130V-30" stroke="var(--secondary)" strokeOpacity=".35" strokeWidth="12" />
+              <path d={`M50 50 V${50 - 38 * Math.min(1, s.distance / START_DISTANCE)}`} fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeDasharray="4 3" />
+              <circle cx="50" cy={50 - 38 * Math.min(1, s.distance / START_DISTANCE)} r="4" fill="var(--primary)" />
+              {!s.cleared && <circle cx="28" cy="72" r="3" fill="var(--destructive)" />}
+            </g>
           </svg>
         </MinimapFrame>
         <Vitals health={s.health} armor={s.armor} size={88} />

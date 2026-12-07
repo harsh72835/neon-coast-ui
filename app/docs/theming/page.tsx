@@ -3,9 +3,10 @@ import type { Metadata } from "next"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocHeader, H2 } from "@/components/docs/doc-header"
 import { Pager } from "@/components/docs/pager"
+import { social } from "@/lib/site"
 import { readSource } from "@/lib/source"
 
-export const metadata: Metadata = { title: "Theming" }
+export const metadata: Metadata = { title: "Theming", ...social("Theming", "The Neon Coast tokens, Night and Day themes, fonts and glow utilities, and how to change them.") }
 
 const tokens: [string, string][] = [
   ["background", "Page"],

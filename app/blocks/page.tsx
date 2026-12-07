@@ -4,12 +4,13 @@ import { BlockViewer } from "@/components/docs/block-viewer"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Badge } from "@/components/ui/badge"
 import { blockCategories, blocks } from "@/lib/docs"
-import { registryItemUrl } from "@/lib/site"
+import { registryItemUrl, social } from "@/lib/site"
 import { readSource } from "@/lib/source"
 
 export const metadata: Metadata = {
   title: "Blocks",
   description: "Whole pages built from Neon Coast components — dashboards, auth, landing, pricing, settings, a game menu and an in-game HUD. Install one with a single command.",
+  ...social("Blocks", "Whole pages, one command: dashboards, auth, landing, pricing, settings, a game menu and a playable game HUD."),
 }
 
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")

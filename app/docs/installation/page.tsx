@@ -4,9 +4,9 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocHeader } from "@/components/docs/doc-header"
 import { Pager } from "@/components/docs/pager"
 import { Step, Steps } from "@/components/docs/steps"
-import { registryItemUrl } from "@/lib/site"
+import { registryItemUrl, social } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Installation" }
+export const metadata: Metadata = { title: "Installation", ...social("Installation", "Add the Neon Coast theme and components to any shadcn/ui project with one command.") }
 
 export default function InstallationPage() {
   return (

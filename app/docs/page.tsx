@@ -4,8 +4,9 @@ import Link from "next/link"
 import { DocHeader, H2 } from "@/components/docs/doc-header"
 import { Pager } from "@/components/docs/pager"
 import { components } from "@/lib/docs"
+import { social } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Introduction" }
+export const metadata: Metadata = { title: "Introduction", ...social("Docs") }
 
 export default function IntroPage() {
   const game = components.filter((c) => c.group === "Game HUD").length

@@ -69,6 +69,6 @@ Install gotchas (found in that test — keep the docs saying so):
 Open items:
 1. ~~Vercel domain~~ — done.
 2. **Blocks** — done Dec 7: dashboard-02, login-02, hud-01. Next ideas: landing-02, pricing-02, settings-02, a garage/inventory block.
-3. Launch polish — OG images per page, changelog page, "copy as prompt" / "Open in v0".
+3. Launch polish — ~~OG images per page~~ (done Dec 7: `lib/og.tsx` + `opengraph-image.tsx` in app/, blocks/, themes/, docs/, docs/components/[slug]; fonts from `@fontsource/*` devDependencies because Satori needs .woff — keep card text to Latin, `clip()` spells out ⌘), changelog page, "copy as prompt" / "Open in v0".
 4. Ideas — accessibility pass with axe, motion toggle, Figma kit, showcase apps, MCP-friendly registry metadata.
 5. **Raise at the very end (Harsh asked):** short install names `npx shadcn add @neon-coast/<name>` — document the `components.json` `registries` entry `"@neon-coast": "https://<site>/r/{name}.json"`, switch docs commands, and submit to shadcn's registry directory (PR adding to `apps/v4/registry/directory.json` in shadcn-ui/ui, run `pnpm validate:registries`).
